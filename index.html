@@ -3,177 +3,294 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#F4E4C6">
+<meta name="theme-color" content="#1B3730">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Sliding Puzzle">
 <meta name="format-detection" content="telephone=no">
 <title>Sliding Puzzle</title>
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" as="font" type="font/woff2" href="fonts/archivo.woff2" crossorigin>
 <link rel="preload" as="image" href="img/mi-linda-chulucanas.jpg">
 <style>
-  :root{
-    --bg:#F4E4C6; --card:#FBF3E4; --ink:#4A2E22; --muted:#9A7B63;
-    --accent:#E8A05C; --green:#3E6B57; --slot:#E6CFA4;
-    --img:url("img/mi-linda-chulucanas.jpg");
-    --size:min(92vw, calc(100vh - 250px), 520px);
+  @font-face{
+    font-family:"Archivo"; font-style:normal; font-display:swap;
+    font-weight:100 900; font-stretch:62% 125%;
+    src:url("fonts/archivo.woff2") format("woff2-variations"), url("fonts/archivo.woff2") format("woff2");
   }
-  @supports (height:100dvh){ :root{ --size:min(92vw, calc(100dvh - 250px), 520px); } }
-  *{box-sizing:border-box; margin:0; -webkit-tap-highlight-color:transparent}
+  @property --gap{ syntax:"<length>"; inherits:true; initial-value:6px; }
+
+  :root{
+    /* Paleta: algarrobo, hojarasca, humo, hueso, salvia, mango */
+    --algarrobo:#1B3730;
+    --hojarasca:#24463C;
+    --humo:#1A1310;
+    --hueso:#EDE3D1;
+    --salvia:#93AE9F;
+    --mango:#F2B13C;
+
+    --img:url("img/mi-linda-chulucanas.jpg");
+    --stairs:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M0 16V12h4V8h2V4h4v4h2v4h4v4z' fill='%23EDE3D1'/%3E%3C/svg%3E");
+    --stairs-mango:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M0 16V12h4V8h2V4h4v4h2v4h4v4z' fill='%23F2B13C'/%3E%3C/svg%3E");
+
+    --frame:min(calc(100vw - 32px), calc(100vh - 290px), 540px);
+    --ease:cubic-bezier(.2,.8,.2,1);
+    --ease-io:cubic-bezier(.7,0,.2,1);
+  }
+  @supports (height:100dvh){ :root{ --frame:min(calc(100vw - 32px), calc(100dvh - 290px), 540px); } }
+
+  *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent}
   html,body{height:100%; overflow:hidden; overscroll-behavior:none}
   body{
     position:fixed; inset:0;
-    background:var(--bg); color:var(--ink);
-    font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(120% 70% at 50% -10%, var(--hojarasca) 0%, var(--algarrobo) 55%, #142B25 100%);
+    color:var(--hueso);
+    font-family:"Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-stretch:100%;
+    -webkit-font-smoothing:antialiased;
     -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
     touch-action:manipulation;
   }
-  img{-webkit-user-drag:none; pointer-events:none}
+  /* Grano de arcilla */
+  body::after{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:50; opacity:.07; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  img{-webkit-user-drag:none; pointer-events:none; display:block}
   button{font:inherit; color:inherit; border:0; background:none; cursor:pointer; touch-action:manipulation}
+  button:focus-visible{outline:2px solid var(--mango); outline-offset:3px}
 
   .app{
-    height:100%; max-width:560px; margin:0 auto;
-    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;
-    padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 14px);
+    height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px;
+    padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 16px);
   }
-  .top{width:var(--size); display:flex; align-items:center; justify-content:space-between}
-  .brand{display:flex; align-items:center; gap:10px; font-weight:700; font-size:20px; letter-spacing:.2px}
-  .brand img{width:34px; height:34px}
-  .guide-btn{
-    width:48px; height:48px; border-radius:12px; overflow:hidden; padding:0;
-    box-shadow:0 0 0 2px var(--card), 0 4px 12px rgba(74,46,34,.18);
-    transition:transform .15s;
-  }
-  .guide-btn:active{transform:scale(.94)}
-  .guide-btn img{width:100%; height:100%; object-fit:cover; display:block}
+  .app > *{width:var(--frame)}
 
-  .stats{width:var(--size); display:flex; gap:10px}
-  .stat{
-    flex:1; background:var(--card); border-radius:14px; padding:9px 14px;
-    display:flex; align-items:baseline; justify-content:space-between;
+  /* Cabecera */
+  .top{display:flex; align-items:center; justify-content:space-between; opacity:0; animation:rise .7s var(--ease) .05s forwards}
+  .brand{display:flex; align-items:center; gap:12px}
+  .brand img{width:38px; height:38px; border-radius:11px; box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
+  .brand h1{font-size:19px; font-weight:800; font-stretch:125%; letter-spacing:-.01em; line-height:1}
+  .guide-btn{
+    position:relative; width:46px; height:46px; border-radius:14px; overflow:hidden;
+    box-shadow:0 0 0 1.5px rgba(237,227,209,.35), 0 8px 18px -8px rgba(0,0,0,.6);
+    transition:transform .25s var(--ease), box-shadow .25s;
   }
-  .stat .label{font-size:13px; color:var(--muted)}
-  .stat .val{font-size:20px; font-weight:700; font-variant-numeric:tabular-nums}
+  .guide-btn img{width:100%; height:100%; object-fit:cover}
+  .guide-btn:active{transform:scale(.92)}
+  .guide-btn.on{box-shadow:0 0 0 2px var(--mango), 0 8px 18px -8px rgba(0,0,0,.6)}
+
+  /* Vasija: marco de arcilla ahumada con el escalonado */
+  .vessel{
+    position:relative; padding:13px; border-radius:30px; background:var(--humo);
+    box-shadow:inset 0 1px 0 rgba(237,227,209,.07), 0 40px 70px -30px rgba(0,0,0,.7);
+    opacity:0; animation:rise .8s var(--ease) .15s forwards;
+  }
+  .vessel::before,.vessel::after{
+    content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    background-size:14px 14px;
+  }
+  .vessel::before{background-image:var(--stairs); opacity:.13}
+  .vessel::after{background-image:var(--stairs-mango); opacity:0}
+  .vessel.fired::after{animation:fire 1.8s var(--ease) forwards}
+  @keyframes fire{0%{opacity:0} 35%{opacity:.85} 100%{opacity:.32}}
 
   .board{
-    position:relative; width:var(--size); height:var(--size);
-    border-radius:18px; overflow:hidden; background:var(--slot);
-    box-shadow:0 14px 34px rgba(74,46,34,.18);
+    --size:calc(var(--frame) - 26px);
+    --pad:5px;
+    --inner:calc(var(--size) - 2 * var(--pad));
+    --cell:calc(var(--inner) / 3);
+    position:relative; z-index:1; width:var(--size); height:var(--size);
+    border-radius:19px; overflow:hidden; background:#120D0B;
     touch-action:none;
+    transition:--gap .7s var(--ease-io);
   }
+  .board.solved{--gap:0px}
+  /* Imagen completa debajo de las piezas: evita costuras al terminar */
+  .whole{
+    position:absolute; inset:var(--pad); background:var(--img) center/cover; border-radius:3px;
+    opacity:0; transition:opacity .3s;
+  }
+  .board.solved .whole{opacity:1; transition:opacity .3s .55s}
+
   .tile{
-    position:absolute; left:0; top:0; width:33.3334%; height:33.3334%;
-    background-image:var(--img); background-size:300% 300%;
-    border-radius:7px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);
-    transition:transform .2s cubic-bezier(.2,.8,.2,1), border-radius .4s, box-shadow .4s, opacity .5s;
-    will-change:transform; cursor:grab; touch-action:none;
+    position:absolute; left:calc(var(--pad) + var(--gap) / 2); top:calc(var(--pad) + var(--gap) / 2);
+    width:calc(var(--cell) - var(--gap)); height:calc(var(--cell) - var(--gap));
+    transition:transform .24s var(--ease); will-change:transform; cursor:grab; touch-action:none;
   }
-  .tile.dragging{transition:none; z-index:2; cursor:grabbing}
-  .num{
-    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-    font-size:calc(var(--size) * .15); font-weight:900; line-height:1; color:#fff;
-    -webkit-text-stroke:calc(var(--size) * .006) rgba(74,46,34,.85);
-    paint-order:stroke fill;
-    text-shadow:0 3px 10px rgba(74,46,34,.45);
-    font-variant-numeric:tabular-nums; pointer-events:none;
-    transition:opacity .4s;
+  .tile.dragging{transition:none; z-index:3; cursor:grabbing}
+  .board.shuffling .tile{transition:transform .6s var(--ease)}
+  .face{
+    position:absolute; inset:0; border-radius:calc(var(--gap) * 1.7);
+    background-image:var(--img); background-size:var(--inner) var(--inner);
+    background-position:
+      calc(var(--c) * var(--cell) * -1 - var(--gap) / 2)
+      calc(var(--r) * var(--cell) * -1 - var(--gap) / 2);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);
+    transition:transform .22s var(--ease), box-shadow .22s;
   }
-  .board.solved .num{opacity:0}
-  .tile.last{opacity:0; pointer-events:none}
-  .board.shuffling .tile{transition:transform .5s cubic-bezier(.3,.7,.2,1)}
-  .board.solved .tile{border-radius:0; box-shadow:none; cursor:default}
+  .tile.dragging .face{transform:scale(1.035); box-shadow:inset 0 0 0 1px rgba(255,255,255,.2), 0 16px 30px -8px rgba(0,0,0,.65)}
+  .tile.last{opacity:0; pointer-events:none; transition:transform .24s var(--ease), opacity .6s .25s}
   .board.solved .tile.last{opacity:1}
+  .board.solved .tile{cursor:default}
+  .board.solved .face{box-shadow:none}
 
+  /* Número de cada pieza */
+  .num{
+    position:absolute; left:50%; top:50%; translate:-50% -50%;
+    width:44%; aspect-ratio:1; border-radius:50%;
+    display:grid; place-items:center;
+    background:rgba(26,19,16,.84); color:var(--hueso);
+    box-shadow:0 0 0 1.5px rgba(237,227,209,.28), 0 6px 14px -4px rgba(0,0,0,.5);
+    font-size:calc(var(--cell) * .25); font-weight:800; font-stretch:125%; line-height:1;
+    font-variant-numeric:tabular-nums; pointer-events:none;
+    transition:background-color .35s, color .35s, box-shadow .35s, scale .45s var(--ease), opacity .35s;
+  }
+  .tile.ok .num{
+    background:var(--mango); color:var(--humo);
+    box-shadow:0 0 0 1.5px rgba(26,19,16,.25), 0 6px 14px -4px rgba(0,0,0,.45);
+    animation:pop .45s var(--ease);
+  }
+  @keyframes pop{40%{scale:1.16}}
+  .board.solved .num{scale:.3; opacity:0}
+
+  /* Imagen guía */
   .guide{
-    position:absolute; inset:0; z-index:5;
+    position:absolute; inset:0; z-index:6; border-radius:inherit;
     background:var(--img) center/cover; opacity:0; pointer-events:none;
-    transition:opacity .25s;
+    clip-path:circle(0% at calc(100% - 23px) -40px);
+    transition:clip-path .55s var(--ease-io), opacity .2s;
   }
-  .guide.show{opacity:1; pointer-events:auto}
+  .guide.show{opacity:1; pointer-events:auto; clip-path:circle(150% at calc(100% - 23px) -40px)}
   .guide span{
-    position:absolute; top:10px; left:10px; font-size:12px; font-weight:700;
-    background:rgba(251,243,228,.9); padding:4px 10px; border-radius:20px;
+    position:absolute; bottom:12px; left:12px; padding:6px 11px; border-radius:99px;
+    background:rgba(26,19,16,.82); color:var(--hueso);
+    font-size:11px; font-weight:700; font-stretch:75%; letter-spacing:.16em; text-transform:uppercase;
   }
 
-  .win{
-    position:absolute; left:50%; bottom:14px; z-index:6;
-    transform:translate(-50%, 20px); opacity:0; pointer-events:none;
-    width:calc(100% - 28px); max-width:340px;
-    background:rgba(251,243,228,.94); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
-    border-radius:16px; padding:14px 16px; text-align:center;
-    box-shadow:0 10px 28px rgba(74,46,34,.22);
-    transition:opacity .35s, transform .35s cubic-bezier(.2,.8,.2,1);
+  /* Marcador */
+  .stats{
+    display:grid; grid-template-columns:1fr 1fr 1fr;
+    opacity:0; animation:rise .7s var(--ease) .25s forwards;
   }
-  .win.show{opacity:1; transform:translate(-50%,0); pointer-events:auto}
-  .win h2{font-size:20px}
-  .win p{font-size:14px; color:var(--muted); margin:4px 0 12px}
-  .win .btn{width:100%}
+  .stats > div{padding:12px 0 0; border-top:1px solid rgba(237,227,209,.14)}
+  .stats > div + div{padding-left:14px}
+  .stats dt{
+    font-size:10.5px; font-weight:600; font-stretch:72%; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--salvia); margin-bottom:6px;
+  }
+  .stats dd{font-size:26px; font-weight:800; font-stretch:125%; line-height:1; font-variant-numeric:tabular-nums; letter-spacing:-.02em}
+  .stats dd small{font-size:14px; font-weight:600; color:var(--salvia); margin-left:2px}
+  .tick{display:inline-block; animation:tick .35s var(--ease)}
+  @keyframes tick{from{transform:translateY(40%); opacity:0}}
 
-  .bottom{width:var(--size); position:relative}
-  .controls{display:flex; gap:10px; width:100%}
+  /* Botones */
   .btn{
-    flex:1; height:48px; border-radius:14px; font-weight:700; font-size:16px;
-    background:var(--green); color:#fff; display:flex; align-items:center; justify-content:center; gap:8px;
-    transition:transform .15s, filter .15s;
+    height:56px; width:100%; border-radius:18px;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    background:var(--mango); color:var(--humo);
+    font-size:16px; font-weight:750; font-stretch:112%; letter-spacing:.01em;
+    box-shadow:inset 0 -3px 0 rgba(26,19,16,.18), 0 14px 26px -14px rgba(242,177,60,.7);
+    transition:transform .18s var(--ease), filter .18s;
   }
-  .btn:active{transform:scale(.97); filter:brightness(.95)}
-  .btn.ghost{background:var(--card); color:var(--ink)}
-  .btn svg{width:20px; height:20px}
+  .btn:active{transform:scale(.975); filter:brightness(.95)}
+  .btn svg{width:20px; height:20px; transition:transform .6s var(--ease)}
+  .btn.spin svg{transform:rotate(180deg)}
+  .btn.quiet{background:rgba(237,227,209,.08); color:var(--hueso); box-shadow:inset 0 0 0 1px rgba(237,227,209,.14)}
+  .bottom{opacity:0; animation:rise .7s var(--ease) .32s forwards}
+  @media (hover:hover){ .btn:hover{filter:brightness(1.05)} .guide-btn:hover{transform:translateY(-2px)} }
 
-  /* Ventana de confirmación */
+  @keyframes rise{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+
+  /* Hoja de victoria */
+  .win{
+    position:fixed; z-index:20; left:50%; bottom:calc(env(safe-area-inset-bottom) + 16px);
+    width:var(--frame); transform:translate(-50%, calc(100% + 40px));
+    background:var(--humo); border-radius:26px; padding:34px 20px 20px;
+    box-shadow:0 -10px 50px -10px rgba(0,0,0,.6), inset 0 1px 0 rgba(237,227,209,.08);
+    transition:transform .6s var(--ease);
+    overflow:hidden;
+  }
+  .win::before{content:""; position:absolute; left:0; right:0; top:0; height:14px; background:var(--stairs-mango) 0 0/14px 14px; opacity:.55; pointer-events:none}
+  .win.show{transform:translate(-50%, 0)}
+  .win h2{position:relative; font-size:34px; font-weight:900; font-stretch:125%; letter-spacing:-.03em; line-height:1}
+  .win h2 i{color:var(--mango); font-style:normal}
+  .win p{position:relative; margin:10px 0 18px; font-size:15px; color:var(--salvia); font-variant-numeric:tabular-nums}
+  .win p b{color:var(--hueso); font-weight:700}
+  .badge{
+    display:inline-block; margin-left:6px; padding:3px 9px; border-radius:99px; vertical-align:2px;
+    background:var(--mango); color:var(--humo); font-size:11px; font-weight:800; font-stretch:80%;
+    letter-spacing:.12em; text-transform:uppercase;
+  }
+
+  /* Confirmación */
   .modal{
-    position:fixed; inset:0; z-index:40; display:flex; align-items:center; justify-content:center;
-    background:rgba(74,46,34,.28); opacity:0; pointer-events:none; transition:opacity .2s; padding:20px;
+    position:fixed; inset:0; z-index:30; display:flex; align-items:center; justify-content:center; padding:24px;
+    background:rgba(10,20,17,.55); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+    opacity:0; pointer-events:none; transition:opacity .25s;
   }
   .modal.show{opacity:1; pointer-events:auto}
   .sheet{
-    width:100%; max-width:340px; background:var(--card); border-radius:18px; padding:20px;
-    text-align:center; box-shadow:0 18px 40px rgba(74,46,34,.25);
+    width:100%; max-width:340px; background:var(--humo); border-radius:24px; padding:22px;
+    transform:scale(.94); transition:transform .3s var(--ease);
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.7);
   }
-  .sheet p{font-size:16px; font-weight:600; margin-bottom:16px; line-height:1.35}
+  .modal.show .sheet{transform:none}
+  .sheet p{font-size:17px; font-weight:650; line-height:1.35; margin-bottom:18px}
   .sheet .row{display:flex; gap:10px}
+  .sheet .btn{height:50px; border-radius:15px}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important; animation-delay:0s !important; transition-duration:.01ms !important}
+  }
 </style>
 </head>
 <body>
 <main class="app">
   <header class="top">
-    <div class="brand"><img src="img/logo.png" alt=""><span>Sliding Puzzle</span></div>
+    <div class="brand">
+      <img src="img/logo.png" alt="">
+      <h1>Sliding Puzzle</h1>
+    </div>
     <button class="guide-btn" id="guideBtn" aria-label="Ver imagen guía"><img src="img/mi-linda-chulucanas.jpg" alt=""></button>
   </header>
 
-  <div class="stats">
-    <div class="stat"><span class="label">Movimientos</span><span class="val" id="moves">0</span></div>
-    <div class="stat"><span class="label">Tiempo</span><span class="val" id="time">0:00</span></div>
-  </div>
-
-  <div class="board" id="board">
-    <div class="guide" id="guide"><span>Guía</span></div>
-    <div class="win" id="win">
-      <h2>¡Completado!</h2>
-      <p id="winText"></p>
-      <button class="btn" id="againBtn">Jugar otra vez</button>
+  <div class="vessel" id="vessel">
+    <div class="board solved" id="board">
+      <div class="whole"></div>
+      <div class="guide" id="guide"><span>Guía</span></div>
     </div>
   </div>
 
-  <footer class="bottom" id="bottom">
-    <div class="controls">
-      <button class="btn" id="shuffleBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>
-        Mezclar
-      </button>
-    </div>
+  <dl class="stats">
+    <div><dt>Movimientos</dt><dd><span id="moves">0</span></dd></div>
+    <div><dt>Tiempo</dt><dd id="time">0:00</dd></div>
+    <div><dt>En su lugar</dt><dd><span id="placed">0</span><small>/8</small></dd></div>
+  </dl>
+
+  <footer class="bottom">
+    <button class="btn" id="shuffleBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>
+      Mezclar
+    </button>
   </footer>
 </main>
 
+<section class="win" id="win" aria-live="polite">
+  <h2>Completado<i>.</i></h2>
+  <p id="winText"></p>
+  <button class="btn" id="againBtn">Jugar otra vez</button>
+</section>
 
 <div class="modal" id="modal">
-  <div class="sheet">
+  <div class="sheet" role="dialog" aria-modal="true">
     <p id="modalText"></p>
     <div class="row">
-      <button class="btn ghost" id="modalNo">Cancelar</button>
+      <button class="btn quiet" id="modalNo">Cancelar</button>
       <button class="btn" id="modalYes">Aceptar</button>
     </div>
   </div>
@@ -182,23 +299,29 @@
 <script>
 (() => {
   const E = 8, KEY = 'juego1-estado', BEST = 'juego1-mejor';
+  const SOLVED = [0,1,2,3,4,5,6,7,8];
   const $ = s => document.querySelector(s);
-  const boardEl = $('#board'), movesEl = $('#moves'), timeEl = $('#time');
-  const guide = $('#guide'), guideBtn = $('#guideBtn'), win = $('#win');
+  const boardEl = $('#board'), vessel = $('#vessel'), guide = $('#guide'), guideBtn = $('#guideBtn');
+  const movesEl = $('#moves'), timeEl = $('#time'), placedEl = $('#placed');
+  const win = $('#win'), modal = $('#modal'), shuffleBtn = $('#shuffleBtn');
 
-  let board = [0,1,2,3,4,5,6,7,8], moves = 0, elapsed = 0, t0 = 0, timer = null;
-  let playing = false, solved = false, drag = null;
+  let board = [...SOLVED], moves = 0, elapsed = 0, t0 = 0, timer = null;
+  let playing = false, solved = false, busy = false, drag = null;
 
   /* ---------- Piezas ---------- */
   const tiles = [];
   for (let i = 0; i < 9; i++) {
-    const d = document.createElement('div');
-    d.className = 'tile' + (i === E ? ' last' : '');
-    d.dataset.id = i;
-    d.style.backgroundPosition = `${(i % 3) * 50}% ${Math.floor(i / 3) * 50}%`;
-    if (i !== E) { const n = document.createElement('span'); n.className = 'num'; n.textContent = i + 1; d.appendChild(n); }
-    boardEl.insertBefore(d, guide);
-    tiles.push(d);
+    const t = document.createElement('div');
+    t.className = 'tile' + (i === E ? ' last' : '');
+    t.dataset.id = i;
+    const f = document.createElement('div');
+    f.className = 'face';
+    f.style.setProperty('--c', i % 3);
+    f.style.setProperty('--r', Math.floor(i / 3));
+    if (i !== E) { const n = document.createElement('span'); n.className = 'num'; n.textContent = i + 1; f.appendChild(n); }
+    t.appendChild(f);
+    boardEl.insertBefore(t, guide);
+    tiles.push(t);
   }
   const rc = p => [Math.floor(p / 3), p % 3];
   const nbrs = p => {
@@ -207,16 +330,29 @@
     if (c > 0) out.push(p - 1); if (c < 2) out.push(p + 1);
     return out;
   };
+  const cellPx = () => {
+    const pad = parseFloat(getComputedStyle(boardEl).getPropertyValue('--pad')) || 0;
+    return (boardEl.clientWidth - 2 * pad) / 3;
+  };
   const place = (t, px = 0, py = 0) => {
-    const [r, c] = rc(board.indexOf(t));
-    tiles[t].style.transform = `translate(calc(${c * 100}% + ${px}px), calc(${r * 100}% + ${py}px))`;
+    const p = board.indexOf(t), [r, c] = rc(p);
+    tiles[t].style.transform = `translate(calc(${c} * var(--cell) + ${px}px), calc(${r} * var(--cell) + ${py}px))`;
+    if (t !== E) tiles[t].classList.toggle('ok', p === t);
   };
   const render = () => { for (let t = 0; t < 9; t++) place(t); };
   const isSolved = () => board.every((v, i) => v === i);
 
-  /* ---------- Contador y tiempo ---------- */
+  /* ---------- Marcador ---------- */
   const fmt = ms => { const s = Math.floor(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-  const updateStats = () => { movesEl.textContent = moves; timeEl.textContent = fmt(elapsed); };
+  const setVal = (el, v) => {
+    v = String(v); if (el.textContent === v) return;
+    el.textContent = v; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick');
+  };
+  const updateStats = () => {
+    setVal(movesEl, moves);
+    timeEl.textContent = fmt(elapsed);
+    setVal(placedEl, board.filter((v, i) => v !== E && v === i).length);
+  };
   const startTimer = () => {
     if (timer) return;
     t0 = performance.now() - elapsed;
@@ -241,8 +377,7 @@
   function load() {
     try {
       const s = JSON.parse(localStorage.getItem(KEY));
-      if (s && Array.isArray(s.board) && s.board.length === 9 &&
-          [...s.board].sort().join() === '0,1,2,3,4,5,6,7,8') {
+      if (s && Array.isArray(s.board) && s.board.length === 9 && [...s.board].sort().join() === SOLVED.join()) {
         board = s.board; moves = s.moves | 0; elapsed = +s.elapsed || 0;
         return !isSolved();
       }
@@ -252,10 +387,10 @@
   const getBest = () => { try { return +localStorage.getItem(BEST) || 0; } catch (e) { return 0; } };
 
   /* ---------- Mezcla resoluble (solo movimientos válidos) ---------- */
-  function shuffle() {
+  function scramble() {
     let misplaced;
     do {
-      board = [0,1,2,3,4,5,6,7,8];
+      board = [...SOLVED];
       let e = 8, prev = -1;
       for (let k = 0; k < 160; k++) {
         const opts = nbrs(e).filter(n => n !== prev);
@@ -265,24 +400,39 @@
       }
       misplaced = board.filter((v, i) => v !== E && v !== i).length;
     } while (misplaced < 7);
+  }
 
-    stopTimer();
-    moves = 0; elapsed = 0; solved = false; playing = true;
-    updateStats();
+  /* La imagen se ve completa, se separa en piezas y se mezcla */
+  function newGame() {
+    if (busy) return;
+    busy = true; playing = false; solved = false;
+    stopTimer(); moves = 0; elapsed = 0;
     win.classList.remove('show');
-    boardEl.classList.remove('solved');
-    boardEl.classList.add('shuffling');
-    render();
-    setTimeout(() => boardEl.classList.remove('shuffling'), 550);
-    save();
+    guide.classList.remove('show'); guideBtn.classList.remove('on');
+    shuffleBtn.classList.toggle('spin');
+    const wasSolved = boardEl.classList.contains('solved');
+    board = [...SOLVED]; render(); updateStats();
+    boardEl.classList.add('solved');
+    setTimeout(() => {
+      vessel.classList.remove('fired');
+      boardEl.classList.remove('solved');
+      setTimeout(() => {
+        scramble();
+        boardEl.classList.add('shuffling');
+        render(); updateStats();
+        setTimeout(() => { boardEl.classList.remove('shuffling'); playing = true; busy = false; save(); }, 650);
+      }, 520);
+    }, wasSolved ? 650 : 450);
   }
 
   /* ---------- Mover ---------- */
   function move(t) {
     const p = board.indexOf(t), ep = board.indexOf(E);
     [board[p], board[ep]] = [board[ep], board[p]];
-    moves++; startTimer(); updateStats();
+    moves++; startTimer();
     place(t); place(E);
+    updateStats();
+    if (navigator.vibrate) try { navigator.vibrate(6); } catch (e) {}
     if (isSolved()) finish(); else save();
   }
   function finish() {
@@ -291,9 +441,12 @@
     const record = !best || moves < best;
     if (record) { best = moves; try { localStorage.setItem(BEST, best); } catch (e) {} }
     save();
+    guide.classList.remove('show'); guideBtn.classList.remove('on');
     boardEl.classList.add('solved');
-    $('#winText').textContent = `${moves} movimientos · ${fmt(elapsed)}` + (record ? ' · ¡Nuevo récord!' : ` · Récord: ${best}`);
-    setTimeout(() => win.classList.add('show'), 700);
+    vessel.classList.add('fired');
+    $('#winText').innerHTML = `<b>${moves}</b> movimientos · <b>${fmt(elapsed)}</b>` +
+      (record ? '<span class="badge">Récord</span>' : ` · Récord: ${best}`);
+    setTimeout(() => win.classList.add('show'), 1100);
   }
 
   /* ---------- Arrastre con el dedo ---------- */
@@ -303,11 +456,11 @@
     const t = +el.dataset.id; if (t === E) return;
     const [r, c] = rc(board.indexOf(t)), [er, ec] = rc(board.indexOf(E));
     if (Math.abs(r - er) + Math.abs(c - ec) !== 1) {
-      el.animate([{ filter: 'brightness(1)' }, { filter: 'brightness(.82)' }, { filter: 'brightness(1)' }], { duration: 260 });
+      el.firstChild.animate([{ translate: '0' }, { translate: '-4px' }, { translate: '4px' }, { translate: '-2px' }, { translate: '0' }], { duration: 280, easing: 'ease-out' });
       return;
     }
     e.preventDefault();
-    drag = { el, t, dx: ec - c, dy: er - r, x0: e.clientX, y0: e.clientY, d: 0, max: boardEl.clientWidth / 3,
+    drag = { el, t, dx: ec - c, dy: er - r, x0: e.clientX, y0: e.clientY, d: 0, max: cellPx(),
              id: e.pointerId, lt: e.timeStamp, ld: 0, v: 0, dist: 0 };
     el.setPointerCapture(e.pointerId);
     el.classList.add('dragging');
@@ -349,11 +502,11 @@
   });
 
   /* ---------- Imagen guía ---------- */
-  guideBtn.addEventListener('click', () => guide.classList.toggle('show'));
-  guide.addEventListener('click', () => guide.classList.remove('show'));
+  const toggleGuide = on => { guide.classList.toggle('show', on); guideBtn.classList.toggle('on', on); };
+  guideBtn.addEventListener('click', () => toggleGuide(!guide.classList.contains('show')));
+  guide.addEventListener('click', () => toggleGuide(false));
 
   /* ---------- Confirmación ---------- */
-  const modal = $('#modal');
   function ask(text, yes) {
     $('#modalText').textContent = text;
     $('#modalYes').textContent = yes;
@@ -366,11 +519,12 @@
   }
   const inProgress = () => playing && !solved && moves > 0;
 
-  $('#shuffleBtn').addEventListener('click', async () => {
+  shuffleBtn.addEventListener('click', async () => {
+    if (busy) return;
     if (inProgress() && !(await ask('¿Mezclar de nuevo? Se perderá el avance actual.', 'Mezclar'))) return;
-    shuffle();
+    newGame();
   });
-  $('#againBtn').addEventListener('click', shuffle);
+  $('#againBtn').addEventListener('click', newGame);
 
   /* ---------- Sin zoom ---------- */
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
@@ -394,8 +548,16 @@
   });
 
   /* ---------- Inicio ---------- */
-  if (load()) { playing = true; updateStats(); render(); }
-  else { render(); requestAnimationFrame(() => setTimeout(shuffle, 300)); }
+  render(); updateStats();
+  if (load()) {
+    boardEl.classList.remove('solved');
+    render(); updateStats();
+    playing = true;
+  } else {
+    const img = new Image();
+    img.onload = img.onerror = () => setTimeout(newGame, 500);
+    img.src = 'img/mi-linda-chulucanas.jpg';
+  }
 })();
 </script>
 </body>
