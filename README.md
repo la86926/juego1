@@ -1,6 +1,6 @@
 # Sliding Puzzle
 
-Rompecabezas deslizante 3×3 con cuatro temas: **Chulucanas** (paisaje pastel «Mi linda Chulucanas»), **Fútbol** (estadio), **Espacio** y **Océano** (ilustraciones SVG propias).
+Rompecabezas deslizante 3×3 con 14 figuras: **Chulucanas** (paisaje pastel «Mi linda Chulucanas»), **Fútbol** (estadio) y 12 ilustraciones SVG propias: Espacio, Océano, Selva, Ciudad, Desierto, Montaña, Granja, Dulces, Cerezos, Otoño, Dinosaurios y Matemáticas.
 
 - Piezas que se arrastran con el dedo (o con el mouse y las flechas del teclado)
 - Mezcla siempre resoluble
@@ -9,7 +9,7 @@ Rompecabezas deslizante 3×3 con cuatro temas: **Chulucanas** (paisaje pastel «
 - Marcador de movimientos, tiempo y avance; récord por tema
 - Imagen guía
 - Modo claro, oscuro y automático (según el dispositivo)
-- Se elige el tema con el selector; al completar uno, pasa solo a otro tema al azar
+- Se elige la figura con el selector; al completar una, pasa sola a otra al azar sin repetir las ya completadas hasta terminar todas (punto verde = completada)
 - Cada tema guarda su propio avance; sin zoom y con aviso antes de actualizar
 
 Tipografía Archivo (licencia OFL, en `fonts/`).

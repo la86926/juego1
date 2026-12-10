@@ -143,6 +143,277 @@
     --wave-c:rgba(127,214,207,.14);
   }
 
+  /* ---------- Tema Selva ---------- */
+  body[data-theme="selva"]{
+    --img:url("img/selva.svg");
+    --bar:linear-gradient(90deg, #4DB57C, #FF9F5A, #FF7FA8);
+    --num-size:.34; --num-stretch:100%; --num-weight:800;
+    --num-shadow:0 0 2px rgba(12,40,28,.7), 0 2px 14px rgba(12,40,28,.5);
+    --ring:#FFFFFF; --glow:rgba(77,181,124,.95);
+    --confetti:#4DB57C,#FF9F5A,#FF7FA8,#FFFFFF;
+    --scrim:radial-gradient(closest-side, rgba(12,40,28,.55), rgba(12,40,28,.18));
+    --puff-size:0.144; --puff-stretch:100%; --puff-fill:#FFFFFF;
+    --puff-depth:0 1px 0 #E9FBEF, 0 2px 0 #C4E5D2, 0 3px 0 #9FD0B5, 0 4px 0 #79BA99, 0 5px 0 #54A57C, 0 6px 0 #2F8F5F, 0 0 2px #2F8F5F, 0 12px 20px rgba(12,40,28,.45);
+    --star:#FF9F5A; --star-off:rgba(255,255,255,.35);
+    --star-depth:drop-shadow(0 4px 0 #D9733A) drop-shadow(0 10px 12px rgba(12,40,28,.4));
+    --stars:0;
+    --bg:#EAF6EE; --fg:#1E4A35; --muted:#6E9583; --slot:#D3EBDC;
+    --chip:rgba(30,74,53,0.06); --chip-on:#FFFFFF; --chip-shadow:0 2px 10px -2px rgba(30,74,53,0.18);
+    --btn:#1E4A35; --btn-fg:#EAF6EE; --line:rgba(30,74,53,0.2); --track:#D3EBDC;
+    --solved-shadow:0 34px 60px -30px rgba(30,74,53,0.45);
+    --stars-c:#1E4A35; --stars-o:.2;
+  }
+  body[data-theme="selva"][data-scheme="dark"]{
+    --bg:#0C2219; --fg:#E3F5EA; --muted:#7FA592; --slot:rgba(255,255,255,.07);
+    --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.15); --chip-shadow:none;
+    --btn:#8FDDA8; --btn-fg:#0C2219; --line:rgba(227,245,234,0.25); --track:rgba(255,255,255,.1);
+    --solved-shadow:0 30px 80px -30px rgba(77,181,124,.45);
+    --stars-c:#FFFFFF; --stars-o:.6;
+  }
+  /* ---------- Tema Ciudad ---------- */
+  body[data-theme="ciudad"]{
+    --img:url("img/ciudad.svg");
+    --bar:linear-gradient(90deg, #FF7EB6, #8C7BFF, #6FD6C8);
+    --num-size:.34; --num-stretch:100%; --num-weight:800;
+    --num-shadow:0 0 2px rgba(10,12,40,.7), 0 2px 14px rgba(10,12,40,.5);
+    --ring:#FFFFFF; --glow:rgba(255,126,182,.95);
+    --confetti:#FF7EB6,#8C7BFF,#6FD6C8,#FFFFFF;
+    --scrim:radial-gradient(closest-side, rgba(10,12,40,.55), rgba(10,12,40,.18));
+    --puff-size:0.118; --puff-stretch:100%; --puff-fill:#FFFFFF;
+    --puff-depth:0 1px 0 #FFE6F2, 0 2px 0 #E8C4E1, 0 3px 0 #D1A2D0, 0 4px 0 #BA81C0, 0 5px 0 #A35FAF, 0 6px 0 #8C3D9E, 0 0 2px #8C3D9E, 0 12px 20px rgba(10,12,40,.45);
+    --star:#FF9EC9; --star-off:rgba(255,255,255,.35);
+    --star-depth:drop-shadow(0 4px 0 #C2508A) drop-shadow(0 10px 12px rgba(10,12,40,.4));
+    --stars:1;
+    --bg:#11143A; --fg:#ECEBFF; --muted:#9094C4; --slot:rgba(255,255,255,.07);
+    --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.15); --chip-shadow:none;
+    --btn:#FF9EC9; --btn-fg:#11143A; --line:rgba(236,235,255,0.25); --track:rgba(255,255,255,.1);
+    --solved-shadow:0 30px 80px -30px rgba(255,126,182,.45);
+    --stars-c:#FFFFFF; --stars-o:.6;
+  }
+  body[data-theme="ciudad"][data-scheme="light"]{
+    --bg:#EEEFFB; --fg:#1B1F4B; --muted:#7B7FA8; --slot:#DCDEF3;
+    --chip:rgba(27,31,75,0.06); --chip-on:#FFFFFF; --chip-shadow:0 2px 10px -2px rgba(27,31,75,0.18);
+    --btn:#1B1F4B; --btn-fg:#EEEFFB; --line:rgba(27,31,75,0.2); --track:#DCDEF3;
+    --solved-shadow:0 34px 60px -30px rgba(27,31,75,0.45);
+    --stars-c:#1B1F4B; --stars-o:.2;
+  }
+  /* ---------- Tema Desierto ---------- */
+  body[data-theme="desierto"]{
+    --img:url("img/desierto.svg");
+    --bar:linear-gradient(90deg, #F2B987, #E07B53, #6DAE78);
+    --num-size:.34; --num-stretch:100%; --num-weight:800;
+    --num-shadow:0 0 2px rgba(60,30,15,.7), 0 2px 14px rgba(60,30,15,.5);
+    --ring:#FFFFFF; --glow:rgba(224,123,83,.95);
+    --confetti:#F2B987,#E07B53,#6DAE78,#FFFFFF;
+    --scrim:radial-gradient(closest-side, rgba(60,30,15,.55), rgba(60,30,15,.18));
+    --puff-size:0.186; --puff-stretch:100%; --puff-fill:#FFFFFF;
+    --puff-depth:0 1px 0 #FFF1E2, 0 2px 0 #F0D5C0, 0 3px 0 #E1B99F, 0 4px 0 #D39D7D, 0 5px 0 #C4815C, 0 6px 0 #B5653A, 0 0 2px #B5653A, 0 12px 20px rgba(60,30,15,.45);
+    --star:#F6A86B; --star-off:rgba(255,255,255,.35);
+    --star-depth:drop-shadow(0 4px 0 #C46B3A) drop-shadow(0 10px 12px rgba(60,30,15,.4));
+    --stars:0;
+    --bg:#FBF0E4; --fg:#5A3422; --muted:#A88570; --slot:#F0DDC8;
+    --chip:rgba(90,52,34,0.06); --chip-on:#FFFFFF; --chip-shadow:0 2px 10px -2px rgba(90,52,34,0.18);
+    --btn:#5A3422; --btn-fg:#FBF0E4; --line:rgba(90,52,34,0.2); --track:#F0DDC8;
+    --solved-shadow:0 34px 60px -30px rgba(90,52,34,0.45);
+    --stars-c:#5A3422; --stars-o:.2;
+  }
+  body[data-theme="desierto"][data-scheme="dark"]{
+    --bg:#24150E; --fg:#F8E9DA; --muted:#B4917B; --slot:rgba(255,255,255,.07);
+    --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.15); --chip-shadow:none;
+    --btn:#F2B987; --btn-fg:#24150E; --line:rgba(248,233,218,0.25); --track:rgba(255,255,255,.1);
+    --solved-shadow:0 30px 80px -30px rgba(224,123,83,.45);
+    --stars-c:#FFFFFF; --stars-o:.6;
+  }
+  /* ---------- Tema Montaña ---------- */
+  body[data-theme="montana"]{
+    --img:url("img/montana.svg");
+    --bar:linear-gradient(90deg, #5CF2B0, #7FD8FF, #B79CFF);
+    --num-size:.34; --num-stretch:100%; --num-weight:800;
+    --num-shadow:0 0 2px rgba(8,20,40,.7), 0 2px 14px rgba(8,20,40,.5);
+    --ring:#FFFFFF; --glow:rgba(92,242,176,.95);
+    --confetti:#5CF2B0,#7FD8FF,#B79CFF,#FFFFFF;
+    --scrim:radial-gradient(closest-side, rgba(8,20,40,.55), rgba(8,20,40,.18));
+    --puff-size:0.163; --puff-stretch:100%; --puff-fill:#FFFFFF;
+    --puff-depth:0 1px 0 #E8FFF6, 0 2px 0 #C3E2E8, 0 3px 0 #9EC5DA, 0 4px 0 #78A9CC, 0 5px 0 #538CBE, 0 6px 0 #2E6FB0, 0 0 2px #2E6FB0, 0 12px 20px rgba(8,20,40,.45);
+    --star:#7FD8FF; --star-off:rgba(255,255,255,.35);
+    --star-depth:drop-shadow(0 4px 0 #2E6FB0) drop-shadow(0 10px 12px rgba(8,20,40,.4));
+    --stars:1;
+    --bg:#0A1A30; --fg:#E6F1FF; --muted:#8AA2C2; --slot:rgba(255,255,255,.07);
+    --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.15); --chip-shadow:none;
+    --btn:#7FF2C4; --btn-fg:#0A1A30; --line:rgba(230,241,255,0.25); --track:rgba(255,255,255,.1);
+    --solved-shadow:0 30px 80px -30px rgba(92,242,176,.45);
+    --stars-c:#FFFFFF; --stars-o:.6;
+  }
+  body[data-theme="montana"][data-scheme="light"]{
+    --bg:#EDF3FA; --fg:#142B4A; --muted:#7A8FAA; --slot:#D8E3F0;
+    --chip:rgba(20,43,74,0.06); --chip-on:#FFFFFF; --chip-shadow:0 2px 10px -2px rgba(20,43,74,0.18);
+    --btn:#142B4A; --btn-fg:#EDF3FA; --line:rgba(20,43,74,0.2); --track:#D8E3F0;
+    --solved-shadow:0 34px 60px -30px rgba(20,43,74,0.45);
+    --stars-c:#142B4A; --stars-o:.2;
+  }
+  /* ---------- Tema Granja ---------- */
+  body[data-theme="granja"]{
+    --img:url("img/granja.svg");
+    --bar:linear-gradient(90deg, #E46A5C, #9CC566, #6FC3FF);
+    --num-size:.34; --num-stretch:100%; --num-weight:800;
+    --num-shadow:0 0 2px rgba(30,45,20,.7), 0 2px 14px rgba(30,45,20,.5);
+    --ring:#FFFFFF; --glow:rgba(228,106,92,.95);
+    --confetti:#E46A5C,#9CC566,#6FC3FF,#FFFFFF;
+    --scrim:radial-gradient(closest-side, rgba(30,45,20,.55), rgba(30,45,20,.18));
+    --puff-size:0.144; --puff-stretch:100%; --puff-fill:#FFFFFF;
+    --puff-depth:0 1px 0 #FFEDEA, 0 2px 0 #F1CCC9, 0 3px 0 #E3ACA8, 0 4px 0 #D48B86, 0 5px 0 #C66B65, 0 6px 0 #B84A44, 0 0 2px #B84A44, 0 12px 20px rgba(30,45,20,.45);
+    --star:#E46A5C; --star-off:rgba(255,255,255,.35);
+    --star-depth:drop-shadow(0 4px 0 #A9433A) drop-shadow(0 10px 12px rgba(30,45,20,.4));
+    --stars:0;
+    --bg:#F1F8EA; --fg:#2E4A1F; --muted:#7F9A70; --slot:#DDEBCF;
+    --chip:rgba(46,74,31,0.06); --chip-on:#FFFFFF; --chip-shadow:0 2px 10px -2px rgba(46,74,31,0.18);
+    --btn:#2E4A1F; --btn-fg:#F1F8EA; --line:rgba(46,74,31,0.2); --track:#DDEBCF;
+    --solved-shadow:0 34px 60px -30px rgba(46,74,31,0.45);
+    --stars-c:#2E4A1F; --stars-o:.2;
+  }
+  body[data-theme="granja"][data-scheme="dark"]{
+    --bg:#14200E; --fg:#EAF5E0; --muted:#93A887; --slot:rgba(255,255,255,.07);
+    --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.15); --chip-shadow:none;
+    --btn:#F08A7E; --btn-fg:#14200E; --line:rgba(234,245,224,0.25); --track:rgba(255,255,255,.1);
+    --solved-shadow:0 30px 80px -30px rgba(228,106,92,.45);
+    --stars-c:#FFFFFF; --stars-o:.6;
+  }
+  /* ---------- Tema Dulces ---------- */
+  body[data-theme="dulces"]{
+    --img:url("img/dulces.svg");
+    --bar:linear-gradient(90deg, #FF8FB8, #8FE3C6, #C9A8FF);
+    --num-size:.34; --num-stretch:100%; --num-weight:800;
+    --num-shadow:0 0 2px rgba(70,25,50,.7), 0 2px 14px rgba(70,25,50,.5);
+    --ring:#FFFFFF; --glow:rgba(255,143,184,.95);
+    --confetti:#FF8FB8,#8FE3C6,#C9A8FF,#FFFFFF;
+    --scrim:radial-gradient(closest-side, rgba(70,25,50,.55), rgba(70,25,50,.18));
+    --puff-size:0.118; --puff-stretch:100%; --puff-fill:#FFFFFF;
+    --puff-depth:0 1px 0 #FFF0F6, 0 2px 0 #F6D1DE, 0 3px 0 #EEB2C6, 0 4px 0 #E594AF, 0 5px 0 #DD7597, 0 6px 0 #D4567F, 0 0 2px #D4567F, 0 12px 20px rgba(70,25,50,.45);
+    --star:#FF8FB8; --star-off:rgba(255,255,255,.35);
+    --star-depth:drop-shadow(0 4px 0 #D4567F) drop-shadow(0 10px 12px rgba(70,25,50,.4));
+    --stars:0;
+    --bg:#FFF0F6; --fg:#6B2C4E; --muted:#B78AA2; --slot:#F8DCE8;
+    --chip:rgba(107,44,78,0.06); --chip-on:#FFFFFF; --chip-shadow:0 2px 10px -2px rgba(107,44,78,0.18);
+    --btn:#6B2C4E; --btn-fg:#FFF0F6; --line:rgba(107,44,78,0.2); --track:#F8DCE8;
+    --solved-shadow:0 34px 60px -30px rgba(107,44,78,0.45);
+    --stars-c:#6B2C4E; --stars-o:.2;
+  }
+  body[data-theme="dulces"][data-scheme="dark"]{
+    --bg:#2A1020; --fg:#FFE6F1; --muted:#C595AE; --slot:rgba(255,255,255,.07);
+    --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.15); --chip-shadow:none;
+    --btn:#FFB3CF; --btn-fg:#2A1020; --line:rgba(255,230,241,0.25); --track:rgba(255,255,255,.1);
+    --solved-shadow:0 30px 80px -30px rgba(255,143,184,.45);
+    --stars-c:#FFFFFF; --stars-o:.6;
+  }
+  /* ---------- Tema Cerezos ---------- */
+  body[data-theme="cerezos"]{
+    --img:url("img/cerezos.svg");
+    --bar:linear-gradient(90deg, #F49AB5, #C9554F, #9FD6E8);
+    --num-size:.34; --num-stretch:100%; --num-weight:800;
+    --num-shadow:0 0 2px rgba(60,25,35,.7), 0 2px 14px rgba(60,25,35,.5);
+    --ring:#FFFFFF; --glow:rgba(244,154,181,.95);
+    --confetti:#F49AB5,#C9554F,#9FD6E8,#FFFFFF;
+    --scrim:radial-gradient(closest-side, rgba(60,25,35,.55), rgba(60,25,35,.18));
+    --puff-size:0.144; --puff-stretch:100%; --puff-fill:#FFFFFF;
+    --puff-depth:0 1px 0 #FFF0F4, 0 2px 0 #F4D1D3, 0 3px 0 #E9B2B2, 0 4px 0 #DF9391, 0 5px 0 #D47470, 0 6px 0 #C9554F, 0 0 2px #C9554F, 0 12px 20px rgba(60,25,35,.45);
+    --star:#F49AB5; --star-off:rgba(255,255,255,.35);
+    --star-depth:drop-shadow(0 4px 0 #C9554F) drop-shadow(0 10px 12px rgba(60,25,35,.4));
+    --stars:0;
+    --bg:#FCF1F4; --fg:#5A2A35; --muted:#A9848D; --slot:#F3DDE3;
+    --chip:rgba(90,42,53,0.06); --chip-on:#FFFFFF; --chip-shadow:0 2px 10px -2px rgba(90,42,53,0.18);
+    --btn:#C9554F; --btn-fg:#FFF5F7; --line:rgba(90,42,53,0.2); --track:#F3DDE3;
+    --solved-shadow:0 34px 60px -30px rgba(90,42,53,0.45);
+    --stars-c:#5A2A35; --stars-o:.2;
+  }
+  body[data-theme="cerezos"][data-scheme="dark"]{
+    --bg:#1E1116; --fg:#FBE9EE; --muted:#B9939C; --slot:rgba(255,255,255,.07);
+    --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.15); --chip-shadow:none;
+    --btn:#F7B6C8; --btn-fg:#1E1116; --line:rgba(251,233,238,0.25); --track:rgba(255,255,255,.1);
+    --solved-shadow:0 30px 80px -30px rgba(244,154,181,.45);
+    --stars-c:#FFFFFF; --stars-o:.6;
+  }
+  /* ---------- Tema Otoño ---------- */
+  body[data-theme="otono"]{
+    --img:url("img/otono.svg");
+    --bar:linear-gradient(90deg, #F08A4B, #E85D4A, #C9A44A);
+    --num-size:.34; --num-stretch:100%; --num-weight:800;
+    --num-shadow:0 0 2px rgba(60,30,15,.7), 0 2px 14px rgba(60,30,15,.5);
+    --ring:#FFFFFF; --glow:rgba(240,138,75,.95);
+    --confetti:#F08A4B,#E85D4A,#C9A44A,#FFFFFF;
+    --scrim:radial-gradient(closest-side, rgba(60,30,15,.55), rgba(60,30,15,.18));
+    --puff-size:0.163; --puff-stretch:100%; --puff-fill:#FFFFFF;
+    --puff-depth:0 1px 0 #FFF0E4, 0 2px 0 #F4D1C3, 0 3px 0 #E9B2A2, 0 4px 0 #DF9381, 0 5px 0 #D47460, 0 6px 0 #C9553F, 0 0 2px #C9553F, 0 12px 20px rgba(60,30,15,.45);
+    --star:#F08A4B; --star-off:rgba(255,255,255,.35);
+    --star-depth:drop-shadow(0 4px 0 #B4532A) drop-shadow(0 10px 12px rgba(60,30,15,.4));
+    --stars:0;
+    --bg:#FFF4E8; --fg:#5B2E1C; --muted:#A98670; --slot:#F5DFC9;
+    --chip:rgba(91,46,28,0.06); --chip-on:#FFFFFF; --chip-shadow:0 2px 10px -2px rgba(91,46,28,0.18);
+    --btn:#5B2E1C; --btn-fg:#FFF4E8; --line:rgba(91,46,28,0.2); --track:#F5DFC9;
+    --solved-shadow:0 34px 60px -30px rgba(91,46,28,0.45);
+    --stars-c:#5B2E1C; --stars-o:.2;
+  }
+  body[data-theme="otono"][data-scheme="dark"]{
+    --bg:#22120A; --fg:#FBEADB; --muted:#B8957E; --slot:rgba(255,255,255,.07);
+    --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.15); --chip-shadow:none;
+    --btn:#F08A4B; --btn-fg:#22120A; --line:rgba(251,234,219,0.25); --track:rgba(255,255,255,.1);
+    --solved-shadow:0 30px 80px -30px rgba(240,138,75,.45);
+    --stars-c:#FFFFFF; --stars-o:.6;
+  }
+  /* ---------- Tema Dinosaurios ---------- */
+  body[data-theme="dinos"]{
+    --img:url("img/dinos.svg");
+    --bar:linear-gradient(90deg, #7CC67B, #FF9F6B, #9C7FD9);
+    --num-size:.34; --num-stretch:100%; --num-weight:800;
+    --num-shadow:0 0 2px rgba(20,40,30,.7), 0 2px 14px rgba(20,40,30,.5);
+    --ring:#FFFFFF; --glow:rgba(124,198,123,.95);
+    --confetti:#7CC67B,#FF9F6B,#9C7FD9,#FFFFFF;
+    --scrim:radial-gradient(closest-side, rgba(20,40,30,.55), rgba(20,40,30,.18));
+    --puff-size:0.163; --puff-stretch:100%; --puff-fill:#FFFFFF;
+    --puff-depth:0 1px 0 #F0FFEF, 0 2px 0 #D0EBCF, 0 3px 0 #AFD7AE, 0 4px 0 #8FC38E, 0 5px 0 #6EAF6D, 0 6px 0 #4E9B4D, 0 0 2px #4E9B4D, 0 12px 20px rgba(20,40,30,.45);
+    --star:#FF9F6B; --star-off:rgba(255,255,255,.35);
+    --star-depth:drop-shadow(0 4px 0 #D0683A) drop-shadow(0 10px 12px rgba(20,40,30,.4));
+    --stars:0;
+    --bg:#EEF8F1; --fg:#24433A; --muted:#7C9A8F; --slot:#D7EDE1;
+    --chip:rgba(36,67,58,0.06); --chip-on:#FFFFFF; --chip-shadow:0 2px 10px -2px rgba(36,67,58,0.18);
+    --btn:#24433A; --btn-fg:#EEF8F1; --line:rgba(36,67,58,0.2); --track:#D7EDE1;
+    --solved-shadow:0 34px 60px -30px rgba(36,67,58,0.45);
+    --stars-c:#24433A; --stars-o:.2;
+  }
+  body[data-theme="dinos"][data-scheme="dark"]{
+    --bg:#0F1F1A; --fg:#E4F4EC; --muted:#86A698; --slot:rgba(255,255,255,.07);
+    --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.15); --chip-shadow:none;
+    --btn:#FF9F6B; --btn-fg:#0F1F1A; --line:rgba(228,244,236,0.25); --track:rgba(255,255,255,.1);
+    --solved-shadow:0 30px 80px -30px rgba(124,198,123,.45);
+    --stars-c:#FFFFFF; --stars-o:.6;
+  }
+  /* ---------- Tema Matemáticas ---------- */
+  body[data-theme="matematicas"]{
+    --img:url("img/matematicas.svg");
+    --bar:linear-gradient(90deg, #FF6F61, #2BB3A3, #6FA8F0);
+    --num-size:.34; --num-stretch:100%; --num-weight:800;
+    --num-shadow:0 0 2px rgba(20,30,55,.7), 0 2px 14px rgba(20,30,55,.5);
+    --ring:#FFFFFF; --glow:rgba(111,168,240,.95);
+    --confetti:#FF6F61,#2BB3A3,#6FA8F0,#FFFFFF;
+    --scrim:radial-gradient(closest-side, rgba(20,30,55,.55), rgba(20,30,55,.18));
+    --puff-size:0.163; --puff-stretch:100%; --puff-fill:#FFFFFF;
+    --puff-depth:0 1px 0 #EEF5FF, 0 2px 0 #CADAF3, 0 3px 0 #A6BFE7, 0 4px 0 #82A5DA, 0 5px 0 #5E8ACE, 0 6px 0 #3A6FC2, 0 0 2px #3A6FC2, 0 12px 20px rgba(20,30,55,.45);
+    --star:#6FA8F0; --star-off:rgba(255,255,255,.35);
+    --star-depth:drop-shadow(0 4px 0 #3A6FC2) drop-shadow(0 10px 12px rgba(20,30,55,.4));
+    --stars:0;
+    --bg:#F5F8FC; --fg:#1F2E4D; --muted:#7D8BA6; --slot:#E1E8F3;
+    --chip:rgba(31,46,77,0.06); --chip-on:#FFFFFF; --chip-shadow:0 2px 10px -2px rgba(31,46,77,0.18);
+    --btn:#1F2E4D; --btn-fg:#F5F8FC; --line:rgba(31,46,77,0.2); --track:#E1E8F3;
+    --solved-shadow:0 34px 60px -30px rgba(31,46,77,0.45);
+    --stars-c:#1F2E4D; --stars-o:.2;
+  }
+  body[data-theme="matematicas"][data-scheme="dark"]{
+    --bg:#13261F; --fg:#EAF2EC; --muted:#8FAA9C; --slot:rgba(255,255,255,.07);
+    --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.15); --chip-shadow:none;
+    --btn:#F4F1E8; --btn-fg:#13261F; --line:rgba(234,242,236,0.25); --track:rgba(255,255,255,.1);
+    --solved-shadow:0 30px 80px -30px rgba(111,168,240,.45);
+    --stars-c:#FFFFFF; --stars-o:.6;
+  }
+
   *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent}
   html,body{height:100%; overflow:hidden; overscroll-behavior:none}
   body{
@@ -220,7 +491,20 @@
   .guide-btn.on img{box-shadow:0 0 0 2px var(--fg)}
 
   /* Selector de tema */
-  .themes{display:flex; justify-content:space-between; padding:4px; border-radius:99px; background:var(--chip); transition:background-color .7s}
+  .themes{
+    display:flex; gap:2px; padding:4px; border-radius:99px; background:var(--chip); transition:background-color .7s;
+    overflow-x:auto; scrollbar-width:none; scroll-snap-type:x proximity; touch-action:pan-x; overscroll-behavior-x:contain;
+    -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent);
+    mask-image:linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent);
+  }
+  .themes::-webkit-scrollbar{display:none}
+  .themes button{flex:none; position:relative; scroll-snap-align:center}
+  /* Punto verde: figura ya completada en esta ronda */
+  .themes button.done::after{
+    content:""; position:absolute; left:26px; top:5px; width:9px; height:9px; border-radius:50%;
+    background:#4CC38A; box-shadow:0 0 0 2px var(--bg); animation:pop .5s var(--spring);
+  }
+  @keyframes pop{from{transform:scale(0)}}
   .themes button{
     height:40px; border-radius:99px; display:flex; align-items:center; padding:0 9px;
     font-size:13.5px; font-weight:600; color:var(--muted);
@@ -375,7 +659,7 @@
   .stats b{font-size:22px; font-weight:700; font-stretch:115%; letter-spacing:-.01em}
   .stats span{font-size:13px; color:var(--muted); margin-left:6px}
   .msg{font-size:13px; color:var(--muted); height:0; opacity:0; overflow:hidden; transition:opacity .5s, height .5s var(--ease)}
-  .msg.show{opacity:1; height:16px}
+  .msg.show{opacity:1; height:auto; line-height:1.45}
   .tick{display:inline-block; animation:tick .3s var(--ease)}
   @keyframes tick{from{transform:translateY(35%); opacity:0}}
 
@@ -437,6 +721,16 @@
     <button data-theme="futbol" aria-label="Tema Fútbol"><img src="img/futbol.jpg" alt=""><span>Fútbol</span></button>
     <button data-theme="espacio" aria-label="Tema Espacio"><img src="img/espacio.svg" alt=""><span>Espacio</span></button>
     <button data-theme="oceano" aria-label="Tema Océano"><img src="img/oceano.svg" alt=""><span>Océano</span></button>
+    <button data-theme="selva" aria-label="Tema Selva"><img src="img/selva.svg" alt=""><span>Selva</span></button>
+    <button data-theme="ciudad" aria-label="Tema Ciudad"><img src="img/ciudad.svg" alt=""><span>Ciudad</span></button>
+    <button data-theme="desierto" aria-label="Tema Desierto"><img src="img/desierto.svg" alt=""><span>Desierto</span></button>
+    <button data-theme="montana" aria-label="Tema Montaña"><img src="img/montana.svg" alt=""><span>Montaña</span></button>
+    <button data-theme="granja" aria-label="Tema Granja"><img src="img/granja.svg" alt=""><span>Granja</span></button>
+    <button data-theme="dulces" aria-label="Tema Dulces"><img src="img/dulces.svg" alt=""><span>Dulces</span></button>
+    <button data-theme="cerezos" aria-label="Tema Cerezos"><img src="img/cerezos.svg" alt=""><span>Cerezos</span></button>
+    <button data-theme="otono" aria-label="Tema Otoño"><img src="img/otono.svg" alt=""><span>Otoño</span></button>
+    <button data-theme="dinos" aria-label="Tema Dinosaurios"><img src="img/dinos.svg" alt=""><span>Dinosaurios</span></button>
+    <button data-theme="matematicas" aria-label="Tema Matemáticas"><img src="img/matematicas.svg" alt=""><span>Matemáticas</span></button>
   </nav>
 
   <div class="board solved reveal" id="board">
@@ -484,7 +778,17 @@
     chulucanas: { label: 'Chulucanas', img: 'img/paisaje.jpg', win: 'Completado.',      puff: '¡Completado!' },
     futbol:     { label: 'Fútbol',     img: 'img/futbol.jpg',  win: '¡Gol!',            puff: '¡GOL!' },
     espacio:    { label: 'Espacio',    img: 'img/espacio.svg', win: 'Misión cumplida.', puff: '¡Despegue!' },
-    oceano:     { label: 'Océano',     img: 'img/oceano.svg',  win: '¡Bien hecho!',     puff: '¡Bien hecho!' }
+    oceano:     { label: 'Océano',     img: 'img/oceano.svg',  win: '¡Bien hecho!',     puff: '¡Bien hecho!' },
+    selva: { label: 'Selva', img: 'img/selva.svg', win: '¡Salvaje!', puff: '¡Salvaje!' },
+    ciudad: { label: 'Ciudad', img: 'img/ciudad.svg', win: '¡Brillante!', puff: '¡Brillante!' },
+    desierto: { label: 'Desierto', img: 'img/desierto.svg', win: '¡Oasis!', puff: '¡Oasis!' },
+    montana: { label: 'Montaña', img: 'img/montana.svg', win: '¡Cumbre!', puff: '¡Cumbre!' },
+    granja: { label: 'Granja', img: 'img/granja.svg', win: '¡Cosecha!', puff: '¡Cosecha!' },
+    dulces: { label: 'Dulces', img: 'img/dulces.svg', win: '¡Delicioso!', puff: '¡Delicioso!' },
+    cerezos: { label: 'Cerezos', img: 'img/cerezos.svg', win: '¡Hermoso!', puff: '¡Hermoso!' },
+    otono: { label: 'Otoño', img: 'img/otono.svg', win: '¡Genial!', puff: '¡Genial!' },
+    dinos: { label: 'Dinosaurios', img: 'img/dinos.svg', win: '¡Rugido!', puff: '¡Rugido!' },
+    matematicas: { label: 'Matemáticas', img: 'img/matematicas.svg', win: '¡Demostrado!', puff: '¡Q.E.D.!' }
   };
   const $ = s => document.querySelector(s);
   const boardEl = $('#board'), guide = $('#guide'), guideBtn = $('#guideBtn'), winEl = $('#win');
@@ -658,6 +962,10 @@
   }
   function finish() {
     solved = true; playing = false; stopTimer(); updateStats();
+    const done = getDone();
+    if (!done.includes(theme)) done.push(theme);
+    const total = Object.keys(THEMES).length, allDone = done.length >= total;
+    setDone(done);
     let best = getBest();
     const record = !best || moves < best;
     if (record) { best = moves; try { localStorage.setItem(keyBest(), best); } catch (e) {} }
@@ -672,8 +980,8 @@
     setTimeout(() => boardEl.classList.add('solved'), 720);
     setTimeout(() => boardEl.classList.add('shine'), 1450);
     setTimeout(() => showWin(), 1650);
-    const lead = THEMES[theme].win;
-    msgEl.innerHTML = (record ? `${lead} Nuevo récord.` : `${lead} Récord: ${best} movimientos.`) + '<button class="link" id="again">Repetir</button>';
+    const lead = allDone ? `¡Completaste las ${total} figuras! Nueva ronda.` : `${THEMES[theme].win} ${done.length} de ${total} figuras.`;
+    msgEl.innerHTML = (record ? `${lead} Nuevo récord.` : `${lead} Récord: ${best}.`) + '<button class="link" id="again">Repetir</button>';
     setTimeout(() => { if (solved) { msgEl.classList.add('show'); armNext(); } }, 1800);
   }
 
@@ -696,9 +1004,24 @@
 
   /* Al completar, pasa solo a otro tema al azar (se puede detener tocando la celebración) */
   let nextTimer = null, upcoming = null;
+  /* Figuras completadas: no se repiten hasta completar todas */
+  const DONE_KEY = 'juego1-completados';
+  function getDone() {
+    try { const a = JSON.parse(localStorage.getItem(DONE_KEY)); return Array.isArray(a) ? a.filter(k => THEMES[k]) : []; }
+    catch (e) { return []; }
+  }
+  function setDone(list) {
+    try { localStorage.setItem(DONE_KEY, JSON.stringify(list)); } catch (e) {}
+    document.querySelectorAll('.themes button').forEach(b => b.classList.toggle('done', list.includes(b.dataset.theme)));
+  }
   function pickRandom() {
-    const others = Object.keys(THEMES).filter(k => k !== theme);
-    return others[Math.random() * others.length | 0];
+    const done = getDone();
+    let pool = Object.keys(THEMES).filter(k => k !== theme && !done.includes(k));
+    if (!pool.length) {            // ya se completaron todas: empieza una nueva ronda
+      setDone([]);
+      pool = Object.keys(THEMES).filter(k => k !== theme);
+    }
+    return pool[Math.random() * pool.length | 0];
   }
   function armNext() {
     upcoming = pickRandom();
@@ -784,10 +1107,15 @@
 
   /* ---------- Temas ---------- */
   const preload = src => new Promise(res => { const i = new Image(); i.onload = i.onerror = res; i.src = src; });
+  function centerChip(name, smooth) {
+    const btn = document.querySelector(`.themes button[data-theme="${name}"]`), nav = btn.parentElement;
+    nav.scrollTo({ left: btn.offsetLeft - (nav.clientWidth - btn.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'auto' });
+  }
   function applyTheme(name) {
     theme = name;
     document.body.dataset.theme = name;
     document.querySelectorAll('.themes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === name));
+    centerChip(name, true); setTimeout(() => centerChip(name, true), 520);
     $('#guideImg').src = THEMES[name].img;
     syncBarColor();
     try { localStorage.setItem('juego1-tema', name); } catch (e) {}
@@ -888,6 +1216,7 @@
   applyTheme(THEMES[saved] ? saved : 'chulucanas');
   render(); updateStats();
   start(true);
+  setDone(getDone());
   Object.values(THEMES).forEach(t => preload(t.img));
 })();
 </script>
