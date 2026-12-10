@@ -37,6 +37,7 @@
     --confetti:#BFA6EE,#EDA7B8,#F9C3A0,#B5E6C3,#AACFF2,#FFFFFF;
     --solved-shadow:0 34px 60px -30px rgba(91,70,140,.45);
     --lights:0; --pitch:0; --pitch-line:transparent;
+    --stars:0; --stars-c:#FFFFFF; --stars-o:.6; --waves:0; --wave-c:transparent;
     --scrim:radial-gradient(closest-side, rgba(59,43,77,.42), rgba(59,43,77,.12));
     --puff-size:.125; --puff-stretch:100%; --puff-fill:#FFFFFF;
     --puff-depth:0 1px 0 #EEE6FC, 0 2px 0 #DCCDF7, 0 3px 0 #CBB7F2, 0 4px 0 #BFA6EE, 0 5px 0 #AB91E2, 0 6px 0 #9479D0, 0 0 2px #7A62B8, 0 12px 20px rgba(59,43,77,.4);
@@ -89,6 +90,59 @@
     --lights:0; --pitch-line:rgba(14,26,44,.07);
   }
 
+  /* ---------- Tema Espacio: noche estelar ---------- */
+  body[data-theme="espacio"]{
+    --bg:#0D0B24; --fg:#ECEBFF; --muted:#8E8CB8; --slot:rgba(255,255,255,.07);
+    --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.16); --chip-shadow:none;
+    --btn:#ECEBFF; --btn-fg:#0D0B24; --line:rgba(236,235,255,.25);
+    --bar:linear-gradient(90deg, #8C7BFF, #FF7EB6, #5CE1E6); --track:rgba(255,255,255,.1);
+    --img:url("img/espacio.svg");
+    --num-size:.3; --num-stretch:125%; --num-weight:600;
+    --num-shadow:0 0 2px rgba(10,6,40,.8), 0 2px 14px rgba(10,6,40,.6);
+    --ring:#FFFFFF; --glow:rgba(140,123,255,.95);
+    --confetti:#8C7BFF,#FF7EB6,#5CE1E6,#FFFFFF;
+    --solved-shadow:0 30px 80px -30px rgba(140,123,255,.5);
+    --stars:1;
+    --scrim:radial-gradient(closest-side, rgba(10,6,40,.6), rgba(10,6,40,.2));
+    --puff-size:.13; --puff-stretch:105%; --puff-fill:#FFFFFF;
+    --puff-depth:0 1px 0 #F1E9FF, 0 2px 0 #D9CCFF, 0 3px 0 #BFAFFF, 0 4px 0 #A795FF, 0 5px 0 #8C7BFF, 0 6px 0 #6D5BE0, 0 0 2px #4B3CB0, 0 14px 22px rgba(0,0,0,.5);
+    --star:#FF9EC6; --star-off:rgba(255,255,255,.3);
+    --star-depth:drop-shadow(0 4px 0 #8C7BFF) drop-shadow(0 10px 12px rgba(0,0,0,.5));
+  }
+  body[data-theme="espacio"][data-scheme="light"]{
+    --bg:#EFEEFB; --fg:#1D1A47; --muted:#7D7AA6; --slot:#DFDDF4;
+    --chip:rgba(29,26,71,.06); --chip-on:#FFFFFF; --chip-shadow:0 2px 10px -2px rgba(29,26,71,.18);
+    --btn:#1D1A47; --btn-fg:#EFEEFB; --line:rgba(29,26,71,.2); --track:#DFDDF4;
+    --solved-shadow:0 34px 60px -30px rgba(29,26,71,.45);
+    --stars-c:#1D1A47; --stars-o:.22;
+  }
+  /* ---------- Tema Océano: mar en calma ---------- */
+  body[data-theme="oceano"]{
+    --bg:#EAF5F6; --fg:#0F3B4A; --muted:#6E949E; --slot:#D3EAEC;
+    --chip:rgba(15,59,74,.06); --chip-on:#FFFFFF; --chip-shadow:0 2px 10px -2px rgba(15,59,74,.18);
+    --btn:#0F3B4A; --btn-fg:#EAF5F6; --line:rgba(15,59,74,.2);
+    --bar:linear-gradient(90deg, #7FD6CF, #4FB3D9, #FF8A7A); --track:#D3EAEC;
+    --img:url("img/oceano.svg");
+    --num-size:.34; --num-stretch:100%; --num-weight:800;
+    --num-shadow:0 0 2px rgba(10,45,60,.6), 0 2px 14px rgba(10,45,60,.45);
+    --ring:#FFFFFF; --glow:rgba(79,179,217,.95);
+    --confetti:#7FD6CF,#4FB3D9,#FF8A7A,#FFFFFF,#F7A8C4;
+    --solved-shadow:0 34px 60px -30px rgba(15,59,74,.45);
+    --waves:1; --wave-c:rgba(15,59,74,.12);
+    --scrim:radial-gradient(closest-side, rgba(10,45,60,.5), rgba(10,45,60,.15));
+    --puff-size:.13; --puff-stretch:100%; --puff-fill:#FFFFFF;
+    --puff-depth:0 1px 0 #E6FAF8, 0 2px 0 #C6F0EC, 0 3px 0 #A3E5DF, 0 4px 0 #7FD6CF, 0 5px 0 #4FB3D9, 0 6px 0 #2E93BC, 0 0 2px #1A5D8F, 0 12px 20px rgba(10,45,60,.45);
+    --star:#FF8A7A; --star-off:rgba(255,255,255,.4);
+    --star-depth:drop-shadow(0 4px 0 #D9675A) drop-shadow(0 10px 12px rgba(10,45,60,.4));
+  }
+  body[data-theme="oceano"][data-scheme="dark"]{
+    --bg:#071F2B; --fg:#E2F5F7; --muted:#7FA3AD; --slot:rgba(255,255,255,.07);
+    --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.15); --chip-shadow:none;
+    --btn:#7FD6CF; --btn-fg:#071F2B; --line:rgba(226,245,247,.25); --track:rgba(255,255,255,.1);
+    --solved-shadow:0 30px 80px -30px rgba(79,179,217,.45);
+    --wave-c:rgba(127,214,207,.14);
+  }
+
   *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent}
   html,body{height:100%; overflow:hidden; overscroll-behavior:none}
   body{
@@ -112,6 +166,21 @@
     transform:translate(-50%,-50%); border:1.5px solid var(--pitch-line);
   }
   .stadium i{position:absolute; left:0; right:0; top:50%; height:1.5px; background:var(--pitch-line)}
+
+  /* Estrellas (Espacio) y olas (Océano) */
+  .deco-stars{
+    position:fixed; inset:0; pointer-events:none; opacity:calc(var(--stars) * var(--stars-o));
+    transition:opacity .8s var(--ease);
+    background-image:radial-gradient(1.2px 2.2px at 54% 38%, var(--stars-c) 50%, transparent 51%), radial-gradient(2.2px 1.6px at 62% 8%, var(--stars-c) 50%, transparent 51%), radial-gradient(1.2px 1.6px at 27% 24%, var(--stars-c) 50%, transparent 51%), radial-gradient(2.2px 1.6px at 54% 55%, var(--stars-c) 50%, transparent 51%), radial-gradient(1.6px 2.2px at 85% 24%, var(--stars-c) 50%, transparent 51%), radial-gradient(1.2px 2.2px at 39% 3%, var(--stars-c) 50%, transparent 51%), radial-gradient(1.2px 1.2px at 75% 59%, var(--stars-c) 50%, transparent 51%), radial-gradient(1.6px 1.2px at 81% 28%, var(--stars-c) 50%, transparent 51%), radial-gradient(2.2px 2.2px at 90% 39%, var(--stars-c) 50%, transparent 51%), radial-gradient(1.6px 1.6px at 72% 57%, var(--stars-c) 50%, transparent 51%), radial-gradient(1.2px 1.6px at 11% 15%, var(--stars-c) 50%, transparent 51%), radial-gradient(1.2px 1.6px at 95% 44%, var(--stars-c) 50%, transparent 51%), radial-gradient(2.2px 1.6px at 42% 82%, var(--stars-c) 50%, transparent 51%), radial-gradient(2.2px 1.6px at 53% 41%, var(--stars-c) 50%, transparent 51%), radial-gradient(1.2px 1.6px at 67% 91%, var(--stars-c) 50%, transparent 51%), radial-gradient(1.6px 2.2px at 66% 18%, var(--stars-c) 50%, transparent 51%), radial-gradient(1.6px 2.2px at 89% 57%, var(--stars-c) 50%, transparent 51%), radial-gradient(2.2px 2.2px at 22% 82%, var(--stars-c) 50%, transparent 51%), radial-gradient(2.2px 1.6px at 29% 8%, var(--stars-c) 50%, transparent 51%), radial-gradient(2.2px 1.6px at 10% 79%, var(--stars-c) 50%, transparent 51%), radial-gradient(1.6px 1.2px at 4% 43%, var(--stars-c) 50%, transparent 51%), radial-gradient(1.6px 1.2px at 6% 61%, var(--stars-c) 50%, transparent 51%), radial-gradient(1.2px 1.6px at 71% 34%, var(--stars-c) 50%, transparent 51%), radial-gradient(1.6px 2.2px at 25% 5%, var(--stars-c) 50%, transparent 51%), radial-gradient(1.2px 1.2px at 12% 53%, var(--stars-c) 50%, transparent 51%), radial-gradient(1.2px 1.6px at 30% 27%, var(--stars-c) 50%, transparent 51%);
+  }
+  .deco-waves{
+    position:fixed; left:0; right:0; bottom:0; height:180px; pointer-events:none;
+    background:var(--wave-c); opacity:var(--waves); transition:opacity .8s var(--ease), background-color .8s;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='180'%3E%3Cg fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M0 60 Q50 40 100 60 T200 60 T300 60 T400 60'/%3E%3Cpath d='M0 110 Q50 90 100 110 T200 110 T300 110 T400 110'/%3E%3Cpath d='M0 160 Q50 140 100 160 T200 160 T300 160 T400 160'/%3E%3C/g%3E%3C/svg%3E") repeat-x left bottom / 400px 180px;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='180'%3E%3Cg fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M0 60 Q50 40 100 60 T200 60 T300 60 T400 60'/%3E%3Cpath d='M0 110 Q50 90 100 110 T200 110 T300 110 T400 110'/%3E%3Cpath d='M0 160 Q50 140 100 160 T200 160 T300 160 T400 160'/%3E%3C/g%3E%3C/svg%3E") repeat-x left bottom / 400px 180px;
+    animation:drift 18s linear infinite;
+  }
+  @keyframes drift{to{-webkit-mask-position:400px 100%; mask-position:400px 100%}}
 
   img{-webkit-user-drag:none; pointer-events:none; display:block}
   button{font:inherit; color:inherit; border:0; background:none; cursor:pointer; touch-action:manipulation}
@@ -151,21 +220,17 @@
   .guide-btn.on img{box-shadow:0 0 0 2px var(--fg)}
 
   /* Selector de tema */
-  .themes{position:relative; display:flex; padding:4px; border-radius:99px; background:var(--chip); transition:background-color .7s}
-  .themes .thumb{
-    position:absolute; top:4px; bottom:4px; left:4px; width:calc(50% - 4px); border-radius:99px;
-    background:var(--chip-on); box-shadow:var(--chip-shadow);
-    transition:transform .55s var(--spring), background-color .7s;
-  }
-  body[data-theme="futbol"] .themes .thumb{transform:translateX(100%)}
+  .themes{display:flex; justify-content:space-between; padding:4px; border-radius:99px; background:var(--chip); transition:background-color .7s}
   .themes button{
-    position:relative; flex:1; height:40px; border-radius:99px;
-    display:flex; align-items:center; justify-content:center; gap:8px;
-    font-size:13.5px; font-weight:600; color:var(--muted); transition:color .4s;
+    height:40px; border-radius:99px; display:flex; align-items:center; padding:0 9px;
+    font-size:13.5px; font-weight:600; color:var(--muted);
+    transition:background-color .45s, color .4s, box-shadow .45s, padding .5s var(--ease);
   }
-  .themes button img{width:22px; height:22px; border-radius:50%; object-fit:cover; transition:transform .45s var(--spring)}
-  .themes button[aria-pressed="true"]{color:var(--fg)}
-  .themes button[aria-pressed="true"] img{transform:scale(1.12)}
+  .themes button img{width:22px; height:22px; border-radius:50%; object-fit:cover; flex:none; box-shadow:0 0 0 1px var(--line); transition:transform .45s var(--spring)}
+  .themes button span{max-width:0; opacity:0; overflow:hidden; white-space:nowrap; transition:max-width .5s var(--ease), opacity .3s, margin .5s var(--ease)}
+  .themes button[aria-pressed="true"]{background:var(--chip-on); color:var(--fg); box-shadow:var(--chip-shadow); padding-right:15px}
+  .themes button[aria-pressed="true"] span{max-width:130px; opacity:1; margin-left:8px}
+  .themes button[aria-pressed="true"] img{transform:scale(1.1)}
 
   /* Tablero */
   .board{
@@ -323,6 +388,11 @@
     transition:transform .2s var(--ease), opacity .2s, background-color .7s, color .7s;
   }
   .btn:active{transform:scale(.98); opacity:.9}
+  .btn{position:relative; overflow:hidden}
+  .btn::after{content:""; position:absolute; inset:0; background:currentColor; opacity:.14; transform:scaleX(0); transform-origin:left; pointer-events:none}
+  .btn.countdown::after{animation:count 6s linear forwards}
+  @keyframes count{to{transform:scaleX(1)}}
+  .link{font:inherit; color:var(--fg); text-decoration:underline; text-underline-offset:3px; margin-left:6px}
   .btn.quiet{background:transparent; color:var(--fg); box-shadow:inset 0 0 0 1px var(--line)}
   @media (hover:hover){ .btn:hover{opacity:.88} }
 
@@ -346,6 +416,8 @@
 </head>
 <body>
 <div class="stadium" aria-hidden="true"><i></i></div>
+<div class="deco-stars" aria-hidden="true"></div>
+<div class="deco-waves" aria-hidden="true"></div>
 <main class="app">
   <header class="top enter">
     <div class="brand"><img src="img/logo.png" alt=""><h1>Sliding Puzzle</h1></div>
@@ -361,9 +433,10 @@
   </header>
 
   <nav class="themes enter" style="animation-delay:.05s" aria-label="Tema">
-    <span class="thumb"></span>
-    <button data-theme="chulucanas" aria-pressed="true"><img src="img/paisaje.jpg" alt="">Chulucanas</button>
-    <button data-theme="futbol" aria-pressed="false"><img src="img/futbol.jpg" alt="">Fútbol</button>
+    <button data-theme="chulucanas" aria-label="Tema Chulucanas"><img src="img/paisaje.jpg" alt=""><span>Chulucanas</span></button>
+    <button data-theme="futbol" aria-label="Tema Fútbol"><img src="img/futbol.jpg" alt=""><span>Fútbol</span></button>
+    <button data-theme="espacio" aria-label="Tema Espacio"><img src="img/espacio.svg" alt=""><span>Espacio</span></button>
+    <button data-theme="oceano" aria-label="Tema Océano"><img src="img/oceano.svg" alt=""><span>Océano</span></button>
   </nav>
 
   <div class="board solved reveal" id="board">
@@ -408,8 +481,10 @@
 (() => {
   const E = 8, SOLVED = [0,1,2,3,4,5,6,7,8];
   const THEMES = {
-    chulucanas: { img: 'img/paisaje.jpg', color: '#F5F3F8', win: 'Completado.', puff: '¡Completado!' },
-    futbol:     { img: 'img/futbol.jpg',  color: '#0E1A2C', win: '¡Gol!',       puff: '¡GOL!' }
+    chulucanas: { label: 'Chulucanas', img: 'img/paisaje.jpg', win: 'Completado.',      puff: '¡Completado!' },
+    futbol:     { label: 'Fútbol',     img: 'img/futbol.jpg',  win: '¡Gol!',            puff: '¡GOL!' },
+    espacio:    { label: 'Espacio',    img: 'img/espacio.svg', win: 'Misión cumplida.', puff: '¡Despegue!' },
+    oceano:     { label: 'Océano',     img: 'img/oceano.svg',  win: '¡Bien hecho!',     puff: '¡Bien hecho!' }
   };
   const $ = s => document.querySelector(s);
   const boardEl = $('#board'), guide = $('#guide'), guideBtn = $('#guideBtn'), winEl = $('#win');
@@ -550,7 +625,7 @@
     stopTimer(); moves = 0; elapsed = 0;
     msgEl.classList.remove('show');
     boardEl.classList.remove('shine');
-    hideWin(true);
+    hideWin(true); cancelAuto();
     mainBtn.textContent = 'Mezclar';
     toggleGuide(false);
     board = [...SOLVED]; render(); updateStats();
@@ -598,8 +673,8 @@
     setTimeout(() => boardEl.classList.add('shine'), 1450);
     setTimeout(() => showWin(), 1650);
     const lead = THEMES[theme].win;
-    msgEl.textContent = record ? `${lead} Nuevo récord.` : `${lead} Récord: ${best} movimientos.`;
-    setTimeout(() => { msgEl.classList.add('show'); mainBtn.textContent = 'Jugar otra vez'; }, 1800);
+    msgEl.innerHTML = (record ? `${lead} Nuevo récord.` : `${lead} Récord: ${best} movimientos.`) + '<button class="link" id="again">Repetir</button>';
+    setTimeout(() => { if (solved) { msgEl.classList.add('show'); armNext(); } }, 1800);
   }
 
   /* Letras infladas y estrellas según los movimientos */
@@ -617,7 +692,24 @@
     winEl.classList.add('hide');
     setTimeout(() => winEl.classList.remove('show', 'hide'), 400);
   }
-  winEl.addEventListener('click', () => hideWin());
+  winEl.addEventListener('click', () => { hideWin(); cancelAuto(); });
+
+  /* Al completar, pasa solo a otro tema al azar (se puede detener tocando la celebración) */
+  let nextTimer = null, upcoming = null;
+  function pickRandom() {
+    const others = Object.keys(THEMES).filter(k => k !== theme);
+    return others[Math.random() * others.length | 0];
+  }
+  function armNext() {
+    upcoming = pickRandom();
+    mainBtn.textContent = `Siguiente: ${THEMES[upcoming].label}`;
+    mainBtn.classList.remove('countdown'); void mainBtn.offsetWidth; mainBtn.classList.add('countdown');
+    clearTimeout(nextTimer);
+    nextTimer = setTimeout(goNext, 6000);
+  }
+  function cancelAuto() { clearTimeout(nextTimer); nextTimer = null; mainBtn.classList.remove('countdown'); }
+  function goNext() { cancelAuto(); if (solved && !busy) switchTheme(upcoming || pickRandom()); }
+  msgEl.addEventListener('click', e => { if (e.target.id === 'again' && !busy) { cancelAuto(); newGame(700); } });
 
   /* ---------- Arrastre con el dedo ---------- */
   const cellPx = () => boardEl.clientWidth / 3;
@@ -723,7 +815,7 @@
   function replayReveal() { boardEl.classList.remove('reveal'); void boardEl.offsetWidth; boardEl.classList.add('reveal'); }
   async function start(first) {
     busy = true;
-    msgEl.classList.remove('show'); boardEl.classList.remove('shine'); hideWin(true);
+    msgEl.classList.remove('show'); boardEl.classList.remove('shine'); hideWin(true); cancelAuto();
     mainBtn.textContent = 'Mezclar';
     toggleGuide(false);
     await preload(THEMES[theme].img);
@@ -738,13 +830,13 @@
       setTimeout(() => newGame(250), first ? 1000 : 900);
     }
   }
-  document.querySelectorAll('.themes button').forEach(b => b.addEventListener('click', () => {
-    const name = b.dataset.theme;
+  function switchTheme(name) {
     if (name === theme || busy || drag) return;
-    stopTimer(); save();
+    cancelAuto(); stopTimer(); save();
     applyTheme(name);
     start(false);
-  }));
+  }
+  document.querySelectorAll('.themes button').forEach(b => b.addEventListener('click', () => switchTheme(b.dataset.theme)));
 
   /* ---------- Confirmación ---------- */
   function ask(text, yes) {
@@ -761,6 +853,7 @@
 
   mainBtn.addEventListener('click', async () => {
     if (busy) return;
+    if (solved) { goNext(); return; }
     if (inProgress() && !(await ask('¿Mezclar de nuevo? Se perderá el avance actual.', 'Mezclar'))) return;
     newGame(solved ? 700 : 450);
   });
@@ -795,7 +888,7 @@
   applyTheme(THEMES[saved] ? saved : 'chulucanas');
   render(); updateStats();
   start(true);
-  preload(THEMES.futbol.img);
+  Object.values(THEMES).forEach(t => preload(t.img));
 })();
 </script>
 </body>
