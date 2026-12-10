@@ -6,5 +6,4 @@ Rompecabezas deslizante 3×3 con la imagen de Chulucanas.
 - Mezcla siempre resoluble
 - Contador de movimientos y tiempo, con récord
 - Imagen guía (botón de la esquina)
-- Tutorial con mano animada al iniciar
 - Sin zoom y con aviso antes de actualizar; el avance se guarda en el dispositivo

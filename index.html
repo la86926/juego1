@@ -113,11 +113,7 @@
   .win .btn{width:100%}
 
   .bottom{width:var(--size); position:relative}
-  .controls,.tuto-panel{display:flex; gap:10px; width:100%}
-  .tuto-panel{display:none}
-  body.tutorial .bottom{z-index:25}
-  body.tutorial .controls{display:none}
-  body.tutorial .tuto-panel{display:flex}
+  .controls{display:flex; gap:10px; width:100%}
   .btn{
     flex:1; height:48px; border-radius:14px; font-weight:700; font-size:16px;
     background:var(--green); color:#fff; display:flex; align-items:center; justify-content:center; gap:8px;
@@ -125,30 +121,7 @@
   }
   .btn:active{transform:scale(.97); filter:brightness(.95)}
   .btn.ghost{background:var(--card); color:var(--ink)}
-  .btn.round{flex:0 0 48px}
   .btn svg{width:20px; height:20px}
-
-  /* Tutorial */
-  .tuto{position:fixed; inset:0; z-index:20; display:none}
-  .tuto.show{display:block}
-  .bubble{
-    flex:1; min-height:48px; display:flex; align-items:center; justify-content:center; text-align:center;
-    background:var(--card); border-radius:14px; padding:8px 14px; font-weight:600; font-size:15px;
-    box-shadow:0 6px 18px rgba(74,46,34,.14);
-  }
-  .bubble.pop{animation:pop .3s ease}
-  @keyframes pop{from{transform:scale(.94); opacity:.4}}
-  .tuto .btn{flex:0 0 auto; padding:0 18px}
-  #startBtn{display:none}
-  body.final #startBtn{display:flex}
-  body.final #skipBtn{display:none}
-
-  .hand{
-    position:fixed; left:0; top:0; z-index:30; pointer-events:none; opacity:0;
-    font-size:46px; line-height:1;
-    margin:-6px 0 0 -21px; transform-origin:21px 6px;
-    filter:drop-shadow(0 4px 6px rgba(0,0,0,.25));
-  }
 
   /* Ventana de confirmación */
   .modal{
@@ -187,22 +160,14 @@
 
   <footer class="bottom" id="bottom">
     <div class="controls">
-      <button class="btn ghost round" id="helpBtn" aria-label="Ver tutorial">?</button>
       <button class="btn" id="shuffleBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>
         Mezclar
       </button>
     </div>
-    <div class="tuto-panel" id="tutoPanel">
-      <p class="bubble" id="bubble"></p>
-      <button class="btn ghost" id="skipBtn">Saltar</button>
-      <button class="btn" id="startBtn">Empezar</button>
-    </div>
   </footer>
 </main>
 
-<div class="tuto" id="tuto"></div>
-<div class="hand" id="hand">👆</div>
 
 <div class="modal" id="modal">
   <div class="sheet">
@@ -220,10 +185,9 @@
   const $ = s => document.querySelector(s);
   const boardEl = $('#board'), movesEl = $('#moves'), timeEl = $('#time');
   const guide = $('#guide'), guideBtn = $('#guideBtn'), win = $('#win');
-  const tuto = $('#tuto'), bubble = $('#bubble'), hand = $('#hand');
 
   let board = [0,1,2,3,4,5,6,7,8], moves = 0, elapsed = 0, t0 = 0, timer = null;
-  let playing = false, solved = false, drag = null, restored = false;
+  let playing = false, solved = false, drag = null;
 
   /* ---------- Piezas ---------- */
   const tiles = [];
@@ -372,7 +336,7 @@
 
   /* Teclado (computadora) */
   addEventListener('keydown', e => {
-    if (!playing || solved || document.body.classList.contains('tutorial') || modal.classList.contains('show')) return;
+    if (!playing || solved || modal.classList.contains('show')) return;
     const [r, c] = rc(board.indexOf(E));
     let tr = r, tc = c;
     if (e.key === 'ArrowLeft') tc = c + 1;
@@ -407,7 +371,6 @@
     shuffle();
   });
   $('#againBtn').addEventListener('click', shuffle);
-  $('#helpBtn').addEventListener('click', () => runTutorial());
 
   /* ---------- Sin zoom ---------- */
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
@@ -430,84 +393,9 @@
     if (!leaving && inProgress()) { e.preventDefault(); e.returnValue = ''; }
   });
 
-  /* ---------- Tutorial con mano animada ---------- */
-  let tutoOn = false, tutoRun = 0;
-  const say = txt => { bubble.textContent = txt; bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop'); };
-  const at = (x, y, s = 1) => `translate(${x}px, ${y}px) scale(${s})`;
-  function anim(el, kf, ms, run) {
-    if (run !== tutoRun) return Promise.reject('stop');
-    const a = el.animate(kf, { duration: ms, fill: 'forwards', easing: 'cubic-bezier(.45,0,.2,1)' });
-    return a.finished.catch(() => {}).then(() => { if (run !== tutoRun) throw 'stop'; });
-  }
-  const wait = (ms, run) => new Promise((res, rej) => setTimeout(() => run === tutoRun ? res() : rej('stop'), ms));
-  const center = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width]; };
-
-  async function runTutorial() {
-    if (tutoOn) return;
-    tutoOn = true;
-    const run = ++tutoRun;
-    guide.classList.remove('show'); win.classList.remove('show');
-    document.body.classList.add('tutorial');
-    document.body.classList.remove('final'); tuto.classList.add('show');
-    try {
-      // Paso 1: arrastrar una pieza al espacio vacío
-      const ep = board.indexOf(E), n = nbrs(ep)[0], t = board[n];
-      const [r, c] = rc(n), [er, ec] = rc(ep), dx = ec - c, dy = er - r;
-      say('Arrastra una pieza al hueco');
-      for (let k = 0; k < 2; k++) {
-        const [x, y, cell] = center(tiles[t]);
-        const base = `translate(${c * cell}px, ${r * cell}px)`, moved = `translate(${(c + dx) * cell}px, ${(r + dy) * cell}px)`;
-        await anim(hand, [{ transform: at(x, y + 40), opacity: 0 }, { transform: at(x, y), opacity: 1 }], 450, run);
-        await anim(hand, [{ transform: at(x, y) }, { transform: at(x, y, .86) }], 160, run);
-        await Promise.all([
-          anim(hand, [{ transform: at(x, y, .86) }, { transform: at(x + dx * cell, y + dy * cell, .86) }], 700, run),
-          anim(tiles[t], [{ transform: base }, { transform: moved }], 700, run)
-        ]);
-        await anim(hand, [{ transform: at(x + dx * cell, y + dy * cell, .86), opacity: 1 },
-                          { transform: at(x + dx * cell, y + dy * cell + 30, 1), opacity: 0 }], 350, run);
-        await anim(tiles[t], [{ transform: moved }, { transform: base }], 380, run);
-        tiles[t].getAnimations().forEach(a => a.cancel());
-        await wait(250, run);
-      }
-      // Paso 2: imagen guía
-      say('Toca aquí para ver la guía');
-      const [gx, gy] = center(guideBtn);
-      await anim(hand, [{ transform: at(gx, gy + 60), opacity: 0 }, { transform: at(gx, gy + 6), opacity: 1 }], 500, run);
-      await anim(hand, [{ transform: at(gx, gy + 6) }, { transform: at(gx, gy + 6, .84) }, { transform: at(gx, gy + 6) }], 300, run);
-      guide.classList.add('show');
-      await wait(1300, run);
-      guide.classList.remove('show');
-      await anim(hand, [{ transform: at(gx, gy + 6), opacity: 1 }, { transform: at(gx, gy + 50), opacity: 0 }], 350, run);
-      // Paso 3: empezar
-      say(playing ? '¡Sigue ordenando!' : '¡Ordena la imagen!');
-      document.body.classList.add('final');
-    } catch (e) { /* tutorial interrumpido */ }
-  }
-  function endTutorial() {
-    tutoRun++;
-    tutoOn = false;
-    hand.getAnimations().forEach(a => a.cancel());
-    tiles.forEach(el => el.getAnimations().forEach(a => a.cancel()));
-    guide.classList.remove('show');
-    tuto.classList.remove('show');
-    document.body.classList.remove('tutorial', 'final');
-    if (solved) { win.classList.add('show'); return; }
-    if (playing) return;                 // partida en curso: se continúa
-    if (restored) { playing = true; restored = false; return; }
-    shuffle();
-  }
-  $('#skipBtn').addEventListener('click', endTutorial);
-  $('#startBtn').addEventListener('click', endTutorial);
-
   /* ---------- Inicio ---------- */
-  restored = load();
-  if (!restored) { board = [0,1,2,3,4,5,6,7,8]; moves = 0; elapsed = 0; }
-  updateStats();
-  render();
-  const go = () => requestAnimationFrame(() => setTimeout(runTutorial, 350));
-  const img = new Image();
-  img.onload = img.onerror = go;
-  img.src = 'img/chulucanas.jpg';
+  if (load()) { playing = true; updateStats(); render(); }
+  else { render(); requestAnimationFrame(() => setTimeout(shuffle, 300)); }
 })();
 </script>
 </body>
