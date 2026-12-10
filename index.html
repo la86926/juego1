@@ -72,6 +72,16 @@
     will-change:transform; cursor:grab; touch-action:none;
   }
   .tile.dragging{transition:none; z-index:2; cursor:grabbing}
+  .num{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-size:calc(var(--size) * .15); font-weight:900; line-height:1; color:#fff;
+    -webkit-text-stroke:calc(var(--size) * .006) rgba(74,46,34,.85);
+    paint-order:stroke fill;
+    text-shadow:0 3px 10px rgba(74,46,34,.45);
+    font-variant-numeric:tabular-nums; pointer-events:none;
+    transition:opacity .4s;
+  }
+  .board.solved .num{opacity:0}
   .tile.last{opacity:0; pointer-events:none}
   .board.shuffling .tile{transition:transform .5s cubic-bezier(.3,.7,.2,1)}
   .board.solved .tile{border-radius:0; box-shadow:none; cursor:default}
@@ -222,6 +232,7 @@
     d.className = 'tile' + (i === E ? ' last' : '');
     d.dataset.id = i;
     d.style.backgroundPosition = `${(i % 3) * 50}% ${Math.floor(i / 3) * 50}%`;
+    if (i !== E) { const n = document.createElement('span'); n.className = 'num'; n.textContent = i + 1; d.appendChild(n); }
     boardEl.insertBefore(d, guide);
     tiles.push(d);
   }
