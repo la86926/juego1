@@ -1,6 +1,6 @@
 {
-  "name": "Rompecabezas · Chulucanas",
-  "short_name": "Chulucanas",
+  "name": "Sliding Puzzle",
+  "short_name": "Sliding Puzzle",
   "start_url": "./",
   "display": "standalone",
   "orientation": "portrait",

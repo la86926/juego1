@@ -1,4 +1,4 @@
-# Rompecabezas · Chulucanas
+# Sliding Puzzle
 
 Rompecabezas deslizante 3×3 con la imagen de Chulucanas.
 
