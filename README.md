@@ -1,6 +1,6 @@
 # Sliding Puzzle
 
-Rompecabezas deslizante 3×3 con la imagen de Chulucanas.
+Rompecabezas deslizante 3×3 con la imagen «Mi linda Chulucanas».
 
 - Piezas que se arrastran con el dedo (o con el mouse y las flechas del teclado)
 - Mezcla siempre resoluble
