@@ -251,6 +251,33 @@
     --solved-shadow:0 34px 60px -30px rgba(20,43,74,0.45);
     --stars-c:#142B4A; --stars-o:.2;
   }
+  /* ---------- Tema Tecnología ---------- */
+  body[data-theme="tecnologia"]{
+    --img:url("img/tecnologia.svg");
+    --bar:linear-gradient(90deg, #4FE3F0, #8C7BFF, #7CF29A);
+    --num-size:.34; --num-stretch:100%; --num-weight:800;
+    --num-shadow:0 0 2px rgba(8,18,40,.7), 0 2px 14px rgba(8,18,40,.5);
+    --ring:#FFFFFF; --glow:rgba(79,227,240,.95);
+    --confetti:#4FE3F0,#8C7BFF,#7CF29A,#FFFFFF;
+    --scrim:radial-gradient(closest-side, rgba(8,18,40,.55), rgba(8,18,40,.18));
+    --puff-size:0.118; --puff-stretch:100%; --puff-fill:#FFFFFF;
+    --puff-depth:0 1px 0 #E6FBFF, 0 2px 0 #C0DFEF, 0 3px 0 #9BC3DF, 0 4px 0 #75A7D0, 0 5px 0 #508BC0, 0 6px 0 #2A6FB0, 0 0 2px #2A6FB0, 0 12px 20px rgba(8,18,40,.45);
+    --star:#4FE3F0; --star-off:rgba(255,255,255,.35);
+    --star-depth:drop-shadow(0 4px 0 #2A8FB0) drop-shadow(0 10px 12px rgba(8,18,40,.4));
+    --stars:0;
+    --bg:#0B1628; --fg:#E6F3FF; --muted:#8AA3C4; --slot:rgba(255,255,255,.07);
+    --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.15); --chip-shadow:none;
+    --btn:#4FE3F0; --btn-fg:#0B1628; --line:rgba(230,243,255,0.25); --track:rgba(255,255,255,.1);
+    --solved-shadow:0 30px 80px -30px rgba(79,227,240,.45);
+    --stars-c:#FFFFFF; --stars-o:.6;
+  }
+  body[data-theme="tecnologia"][data-scheme="light"]{
+    --bg:#EEF4FB; --fg:#13284A; --muted:#7890AE; --slot:#D9E4F2;
+    --chip:rgba(19,40,74,0.06); --chip-on:#FFFFFF; --chip-shadow:0 2px 10px -2px rgba(19,40,74,0.18);
+    --btn:#13284A; --btn-fg:#EEF4FB; --line:rgba(19,40,74,0.2); --track:#D9E4F2;
+    --solved-shadow:0 34px 60px -30px rgba(19,40,74,0.45);
+    --stars-c:#13284A; --stars-o:.2;
+  }
   /* ---------- Tema Granja ---------- */
   body[data-theme="granja"]{
     --img:url("img/granja.svg");
@@ -725,6 +752,7 @@
     <button data-theme="ciudad" aria-label="Tema Ciudad"><img src="img/ciudad.svg" alt=""><span>Ciudad</span></button>
     <button data-theme="desierto" aria-label="Tema Desierto"><img src="img/desierto.svg" alt=""><span>Desierto</span></button>
     <button data-theme="montana" aria-label="Tema Montaña"><img src="img/montana.svg" alt=""><span>Montaña</span></button>
+    <button data-theme="tecnologia" aria-label="Tema Tecnología"><img src="img/tecnologia.svg" alt=""><span>Tecnología</span></button>
     <button data-theme="granja" aria-label="Tema Granja"><img src="img/granja.svg" alt=""><span>Granja</span></button>
     <button data-theme="dulces" aria-label="Tema Dulces"><img src="img/dulces.svg" alt=""><span>Dulces</span></button>
     <button data-theme="cerezos" aria-label="Tema Cerezos"><img src="img/cerezos.svg" alt=""><span>Cerezos</span></button>
@@ -783,6 +811,7 @@
     ciudad: { label: 'Ciudad', img: 'img/ciudad.svg', win: '¡Brillante!', puff: '¡Brillante!' },
     desierto: { label: 'Desierto', img: 'img/desierto.svg', win: '¡Oasis!', puff: '¡Oasis!' },
     montana: { label: 'Montaña', img: 'img/montana.svg', win: '¡Cumbre!', puff: '¡Cumbre!' },
+    tecnologia: { label: 'Tecnología', img: 'img/tecnologia.svg', win: '¡Conectado!', puff: '¡Conectado!' },
     granja: { label: 'Granja', img: 'img/granja.svg', win: '¡Cosecha!', puff: '¡Cosecha!' },
     dulces: { label: 'Dulces', img: 'img/dulces.svg', win: '¡Delicioso!', puff: '¡Delicioso!' },
     cerezos: { label: 'Cerezos', img: 'img/cerezos.svg', win: '¡Hermoso!', puff: '¡Hermoso!' },
@@ -923,6 +952,20 @@
     } while (misplaced < 7);
   }
 
+  /* Temporizadores de animación: se cancelan todos al cambiar de tema */
+  let timers = [], seq = 0;
+  function later(fn, ms) {
+    const id = setTimeout(() => { timers = timers.filter(x => x !== id); fn(); }, ms);
+    timers.push(id); return id;
+  }
+  function abortAll() {
+    seq++; timers.forEach(clearTimeout); timers = [];
+    cancelAuto(); busy = false;
+    boardEl.classList.remove('shuffling', 'shine');
+    tiles.forEach(t => t.firstChild.getAnimations().forEach(a => a.cancel()));
+    hideWin(true);
+  }
+
   /* La imagen se ve completa, se separa en piezas y se mezcla en ola */
   function newGame(hold) {
     busy = true; playing = false; solved = false;
@@ -934,9 +977,9 @@
     toggleGuide(false);
     board = [...SOLVED]; render(); updateStats();
     boardEl.classList.add('solved');
-    setTimeout(() => {
+    later(() => {
       boardEl.classList.remove('solved');
-      setTimeout(() => {
+      later(() => {
         scramble();
         tiles.forEach(t => {
           const [r, c] = rc(board.indexOf(+t.dataset.id));
@@ -945,7 +988,7 @@
         });
         boardEl.classList.add('shuffling');
         render(); updateStats();
-        setTimeout(() => { boardEl.classList.remove('shuffling'); playing = true; busy = false; save(); }, 1050);
+        later(() => { boardEl.classList.remove('shuffling'); playing = true; busy = false; save(); }, 1050);
       }, 560);
     }, hold ?? 700);
   }
@@ -977,12 +1020,12 @@
       t.firstChild.animate([{ transform: 'scale(1)' }, { transform: 'scale(.88)' }, { transform: 'scale(1)' }],
         { duration: 560, delay: 300 + (r + c) * 75, easing: 'cubic-bezier(.45,0,.2,1)' });
     });
-    setTimeout(() => boardEl.classList.add('solved'), 720);
-    setTimeout(() => boardEl.classList.add('shine'), 1450);
-    setTimeout(() => showWin(), 1650);
+    later(() => boardEl.classList.add('solved'), 720);
+    later(() => boardEl.classList.add('shine'), 1450);
+    later(() => showWin(), 1650);
     const lead = allDone ? `¡Completaste las ${total} figuras! Nueva ronda.` : `${THEMES[theme].win} ${done.length} de ${total} figuras.`;
     msgEl.innerHTML = (record ? `${lead} Nuevo récord.` : `${lead} Récord: ${best}.`) + '<button class="link" id="again">Repetir</button>';
-    setTimeout(() => { if (solved) { msgEl.classList.add('show'); armNext(); } }, 1800);
+    later(() => { if (solved) { msgEl.classList.add('show'); armNext(); } }, 1800);
   }
 
   /* Letras infladas y estrellas según los movimientos */
@@ -1142,11 +1185,13 @@
   darkMQ.addEventListener('change', () => { if (mode === 'auto') applyMode('auto'); });
   function replayReveal() { boardEl.classList.remove('reveal'); void boardEl.offsetWidth; boardEl.classList.add('reveal'); }
   async function start(first) {
+    const my = seq;
     busy = true;
     msgEl.classList.remove('show'); boardEl.classList.remove('shine'); hideWin(true); cancelAuto();
     mainBtn.textContent = 'Mezclar';
     toggleGuide(false);
     await preload(THEMES[theme].img);
+    if (my !== seq) return;          // se eligió otro tema mientras cargaba
     if (load()) {
       solved = false; boardEl.classList.remove('solved');
       render(); updateStats(); playing = true; busy = false;
@@ -1155,12 +1200,12 @@
       board = [...SOLVED]; moves = 0; elapsed = 0; solved = false; playing = false;
       boardEl.classList.add('solved'); render(); updateStats();
       replayReveal();
-      setTimeout(() => newGame(250), first ? 1000 : 900);
+      later(() => newGame(250), first ? 1000 : 900);
     }
   }
   function switchTheme(name) {
-    if (name === theme || busy || drag) return;
-    cancelAuto(); stopTimer(); save();
+    if (name === theme || drag) return;
+    abortAll(); stopTimer(); save();          // corta al instante cualquier animación en curso
     applyTheme(name);
     start(false);
   }
