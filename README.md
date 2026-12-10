@@ -1,11 +1,14 @@
 # Sliding Puzzle
 
-Rompecabezas deslizante 3×3 con un paisaje pastel «Mi linda Chulucanas».
+Rompecabezas deslizante 3×3 con dos temas: **Chulucanas** (paisaje pastel «Mi linda Chulucanas») y **Fútbol** (estadio de noche).
 
 - Piezas que se arrastran con el dedo (o con el mouse y las flechas del teclado)
 - Mezcla siempre resoluble
-- Marcador: movimientos, tiempo y piezas en su lugar, con récord
-- Imagen guía (botón de la esquina)
-- Sin zoom y con aviso antes de actualizar; el avance se guarda en el dispositivo
+- Números que celebran al llegar a su lugar (salto, anillo y chispas)
+- Celebración inflable al completar, con 1 a 3 estrellas según los movimientos
+- Marcador de movimientos, tiempo y avance; récord por tema
+- Imagen guía
+- Modo claro, oscuro y automático (según el dispositivo)
+- Cada tema guarda su propio avance; sin zoom y con aviso antes de actualizar
 
-Diseño minimalista: paleta pastel (bruma, ciruela y los colores del paisaje); tipografía Archivo (licencia OFL, en `fonts/`).
+Tipografía Archivo (licencia OFL, en `fonts/`).
