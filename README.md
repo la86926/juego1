@@ -1,6 +1,6 @@
 # Sliding Puzzle
 
-Rompecabezas deslizante 3×3 con la imagen «Mi linda Chulucanas».
+Rompecabezas deslizante 3×3 con un paisaje pastel «Mi linda Chulucanas».
 
 - Piezas que se arrastran con el dedo (o con el mouse y las flechas del teclado)
 - Mezcla siempre resoluble
@@ -8,4 +8,4 @@ Rompecabezas deslizante 3×3 con la imagen «Mi linda Chulucanas».
 - Imagen guía (botón de la esquina)
 - Sin zoom y con aviso antes de actualizar; el avance se guarda en el dispositivo
 
-Diseño minimalista: paleta neblina, tinta, piedra y mango; tipografía Archivo (licencia OFL, en `fonts/`).
+Diseño minimalista: paleta pastel (bruma, ciruela y los colores del paisaje); tipografía Archivo (licencia OFL, en `fonts/`).

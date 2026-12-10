@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#ECEEEA">
+<meta name="theme-color" content="#F5F3F8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" as="font" type="font/woff2" href="fonts/archivo.woff2" crossorigin>
-<link rel="preload" as="image" href="img/mi-linda-chulucanas.jpg">
+<link rel="preload" as="image" href="img/paisaje.jpg">
 <style>
   @font-face{
     font-family:"Archivo"; font-style:normal; font-display:swap;
@@ -24,14 +24,14 @@
   @property --gap{ syntax:"<length>"; inherits:true; initial-value:4px; }
 
   :root{
-    /* Paleta: neblina, tinta, piedra, hueco, mango */
-    --neblina:#ECEEEA;
-    --tinta:#151614;
-    --piedra:#8A8F88;
-    --hueco:#E1E4DE;
-    --mango:#F2B13C;
+    /* Paleta pastel: bruma, ciruela, lila gris, hueco y el arcoíris del paisaje */
+    --neblina:#F5F3F8;
+    --tinta:#3B2B4D;
+    --piedra:#8E86A0;
+    --hueco:#E8E4F0;
+    --pastel:linear-gradient(90deg, #BFA6EE, #EDA7B8, #F9C3A0, #B5E6C3, #AACFF2);
 
-    --img:url("img/mi-linda-chulucanas.jpg");
+    --img:url("img/paisaje.jpg");
     --frame:min(calc(100vw - 40px), calc(100vh - 250px), 520px);
     --ease:cubic-bezier(.2,.8,.2,1);
     --ease-io:cubic-bezier(.7,0,.2,1);
@@ -67,11 +67,13 @@
 
   /* Cabecera */
   .top{display:flex; align-items:center; justify-content:space-between}
+  .brand{display:flex; align-items:center; gap:10px}
+  .brand img{width:30px; height:30px; border-radius:8px}
   .top h1{font-size:15px; font-weight:600; font-stretch:112%; letter-spacing:.01em}
   .guide-btn{display:flex; align-items:center; gap:10px; font-size:13px; font-weight:500; color:var(--piedra); transition:color .3s}
   .guide-btn img{
     width:34px; height:34px; border-radius:50%; object-fit:cover;
-    box-shadow:0 0 0 1px rgba(21,22,20,.12);
+    box-shadow:0 0 0 1px rgba(59,43,77,.12);
     transition:transform .3s var(--ease), box-shadow .3s;
   }
   .guide-btn:active img{transform:scale(.9)}
@@ -86,7 +88,7 @@
     transform:perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
     transition:--gap .7s var(--ease-io), transform .5s var(--ease), box-shadow 1s var(--ease);
   }
-  .board.solved{--gap:0px; box-shadow:0 34px 60px -34px rgba(21,22,20,.55)}
+  .board.solved{--gap:0px; box-shadow:0 34px 60px -30px rgba(91,70,140,.45)}
   .board::after{
     content:""; position:absolute; inset:0; z-index:5; pointer-events:none; opacity:0;
     background:linear-gradient(115deg, transparent 32%, rgba(255,255,255,.55) 48%, rgba(255,255,255,.12) 54%, transparent 64%);
@@ -115,7 +117,7 @@
       calc(var(--r) * var(--cell) * -1 - var(--gap) / 2);
     transition:transform .25s var(--ease), box-shadow .25s;
   }
-  .tile.dragging .face{transform:scale(1.03); box-shadow:0 18px 34px -14px rgba(21,22,20,.45)}
+  .tile.dragging .face{transform:scale(1.03); box-shadow:0 18px 34px -14px rgba(59,43,77,.4)}
   .face::after{
     content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0;
     background:linear-gradient(110deg, transparent 30%, rgba(255,255,255,.7) 50%, transparent 70%);
@@ -133,7 +135,7 @@
     position:absolute; inset:0; display:grid; place-items:center;
     font-size:calc(var(--cell) * .34); font-weight:700; font-stretch:110%; line-height:1;
     color:#fff; font-variant-numeric:tabular-nums; pointer-events:none;
-    text-shadow:0 0 1px rgba(21,22,20,.55), 0 2px 14px rgba(21,22,20,.35);
+    text-shadow:0 0 2px rgba(59,43,77,.55), 0 2px 16px rgba(59,43,77,.45);
     transition:opacity .4s, scale .5s var(--ease);
   }
   .tile.ok .num{opacity:.28}
@@ -150,7 +152,7 @@
   /* Avance y marcador */
   .info{display:flex; flex-direction:column; gap:14px}
   .bar{height:2px; background:var(--hueco); border-radius:2px; overflow:hidden}
-  .bar i{display:block; height:100%; width:0; background:var(--mango); transition:width .6s var(--ease)}
+  .bar i{display:block; height:100%; width:0; background:var(--pastel); background-size:var(--frame) 100%; transition:width .6s var(--ease)}
   .stats{display:flex; justify-content:space-between; align-items:baseline; font-variant-numeric:tabular-nums}
   .stats b{font-size:22px; font-weight:700; font-stretch:115%; letter-spacing:-.01em}
   .stats span{font-size:13px; color:var(--piedra); margin-left:6px}
@@ -168,13 +170,13 @@
     transition:transform .2s var(--ease), opacity .2s;
   }
   .btn:active{transform:scale(.98); opacity:.9}
-  .btn.quiet{background:transparent; color:var(--tinta); box-shadow:inset 0 0 0 1px rgba(21,22,20,.18)}
+  .btn.quiet{background:transparent; color:var(--tinta); box-shadow:inset 0 0 0 1px rgba(59,43,77,.2)}
   @media (hover:hover){ .btn:hover{opacity:.88} }
 
   /* Confirmación */
   .modal{
     position:fixed; inset:0; z-index:30; display:flex; align-items:center; justify-content:center; padding:24px;
-    background:rgba(236,238,234,.72); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    background:rgba(245,243,248,.72); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
     opacity:0; pointer-events:none; transition:opacity .25s;
   }
   .modal.show{opacity:1; pointer-events:auto}
@@ -192,8 +194,8 @@
 <body>
 <main class="app">
   <header class="top">
-    <h1>Sliding Puzzle</h1>
-    <button class="guide-btn" id="guideBtn" aria-label="Ver imagen guía">Guía<img src="img/mi-linda-chulucanas.jpg" alt=""></button>
+    <div class="brand"><img src="img/logo.png" alt=""><h1>Sliding Puzzle</h1></div>
+    <button class="guide-btn" id="guideBtn" aria-label="Ver imagen guía">Guía<img src="img/paisaje.jpg" alt=""></button>
   </header>
 
   <div class="board solved" id="board">
@@ -504,7 +506,7 @@
   } else {
     const img = new Image();
     img.onload = img.onerror = () => setTimeout(newGame, 1100);
-    img.src = 'img/mi-linda-chulucanas.jpg';
+    img.src = 'img/paisaje.jpg';
   }
 })();
 </script>
