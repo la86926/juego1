@@ -44,12 +44,12 @@
     --star:#F7A8C4; --star-off:rgba(255,255,255,.4);
     --star-depth:drop-shadow(0 4px 0 #D47C9F) drop-shadow(0 10px 12px rgba(59,43,77,.35));
 
-    --frame:min(calc(100vw - 40px), calc(100vh - 310px), 520px);
+    --frame:min(calc(100vw - 40px), calc(100vh - 346px), 520px);
     --ease:cubic-bezier(.2,.8,.2,1);
     --ease-io:cubic-bezier(.7,0,.2,1);
     --spring:cubic-bezier(.34,1.56,.64,1);
   }
-  @supports (height:100dvh){ :root{ --frame:min(calc(100vw - 40px), calc(100dvh - 310px), 520px); } }
+  @supports (height:100dvh){ :root{ --frame:min(calc(100vw - 40px), calc(100dvh - 346px), 520px); } }
 
   /* ---------- Tema Fútbol: estadio de noche ---------- */
   body[data-theme="futbol"]{
@@ -441,6 +441,257 @@
     --stars-c:#FFFFFF; --stars-o:.6;
   }
 
+  /* ---------- Tema León (foto de Unsplash) ---------- */
+  body[data-theme="leon"]{
+    --img:url("https://images.unsplash.com/photo-1517221307009-b7d9ee4d630e?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200&h=1200&fit=crop");
+    --bar:linear-gradient(90deg, #E8B46A, #C98A4B, #F3D9A8);
+    --num-size:.34; --num-stretch:100%; --num-weight:800;
+    --num-shadow:0 0 2px rgba(50,32,15,.75), 0 2px 14px rgba(50,32,15,.55);
+    --ring:#FFFFFF; --glow:rgba(232,180,106,.95);
+    --confetti:#E8B46A,#C98A4B,#F3D9A8,#FFFFFF;
+    --scrim:radial-gradient(closest-side, rgba(50,32,15,.55), rgba(50,32,15,.18));
+    --puff-size:0.108; --puff-stretch:100%; --puff-fill:#FFFFFF;
+    --puff-depth:0 1px 0 #FFF4E2, 0 2px 0 #EED9BE, 0 3px 0 #DCBE9A, 0 4px 0 #CBA476, 0 5px 0 #B98952, 0 6px 0 #A86E2E, 0 0 2px #A86E2E, 0 12px 20px rgba(50,32,15,.45);
+    --star:#E8B46A; --star-off:rgba(255,255,255,.35);
+    --star-depth:drop-shadow(0 4px 0 #A86E2E) drop-shadow(0 10px 12px rgba(50,32,15,.4));
+    --stars:0;
+    --bg:#F7F0E6; --fg:#4A3420; --muted:#A38B70; --slot:#EDE0CC;
+    --chip:rgba(74,52,32,0.06); --chip-on:#FFFFFF; --chip-shadow:0 2px 10px -2px rgba(74,52,32,0.18);
+    --btn:#4A3420; --btn-fg:#F7F0E6; --line:rgba(74,52,32,0.2); --track:#EDE0CC;
+    --solved-shadow:0 34px 60px -30px rgba(74,52,32,0.45);
+  }
+  body[data-theme="leon"][data-scheme="dark"]{
+    --bg:#1C140C; --fg:#F7EBDD; --muted:#B39A80; --slot:rgba(255,255,255,.07);
+    --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.15); --chip-shadow:none;
+    --btn:#E8B46A; --btn-fg:#1C140C; --line:rgba(247,235,221,0.25); --track:rgba(255,255,255,.1);
+    --solved-shadow:0 30px 80px -30px rgba(232,180,106,.45);
+  }
+  /* ---------- Tema Panda rojo (foto de Unsplash) ---------- */
+  body[data-theme="panda"]{
+    --img:url("https://images.unsplash.com/photo-1770802499160-5aa678cdab8e?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200&h=1200&fit=crop");
+    --bar:linear-gradient(90deg, #E0703A, #F2B08A, #7FA36B);
+    --num-size:.34; --num-stretch:100%; --num-weight:800;
+    --num-shadow:0 0 2px rgba(40,20,12,.75), 0 2px 14px rgba(40,20,12,.55);
+    --ring:#FFFFFF; --glow:rgba(224,112,58,.95);
+    --confetti:#E0703A,#F2B08A,#7FA36B,#FFFFFF;
+    --scrim:radial-gradient(closest-side, rgba(40,20,12,.55), rgba(40,20,12,.18));
+    --puff-size:0.130; --puff-stretch:100%; --puff-fill:#FFFFFF;
+    --puff-depth:0 1px 0 #FFEDE2, 0 2px 0 #EECCBB, 0 3px 0 #DCAB94, 0 4px 0 #CB8A6C, 0 5px 0 #B96945, 0 6px 0 #A8481E, 0 0 2px #A8481E, 0 12px 20px rgba(40,20,12,.45);
+    --star:#E0703A; --star-off:rgba(255,255,255,.35);
+    --star-depth:drop-shadow(0 4px 0 #A8481E) drop-shadow(0 10px 12px rgba(40,20,12,.4));
+    --stars:0;
+    --bg:#1A1210; --fg:#F6E6DC; --muted:#B0948A; --slot:rgba(255,255,255,.07);
+    --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.15); --chip-shadow:none;
+    --btn:#E0703A; --btn-fg:#1A1210; --line:rgba(246,230,220,0.25); --track:rgba(255,255,255,.1);
+    --solved-shadow:0 30px 80px -30px rgba(224,112,58,.45);
+  }
+  body[data-theme="panda"][data-scheme="light"]{
+    --bg:#F8F0EC; --fg:#4A2418; --muted:#A8877C; --slot:#EEDDD5;
+    --chip:rgba(74,36,24,0.06); --chip-on:#FFFFFF; --chip-shadow:0 2px 10px -2px rgba(74,36,24,0.18);
+    --btn:#4A2418; --btn-fg:#F8F0EC; --line:rgba(74,36,24,0.2); --track:#EEDDD5;
+    --solved-shadow:0 34px 60px -30px rgba(74,36,24,0.45);
+  }
+  /* ---------- Tema Zorro (foto de Unsplash) ---------- */
+  body[data-theme="zorro"]{
+    --img:url("https://images.unsplash.com/photo-1789606256604-228c3fcbbfa7?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200&h=1200&fit=crop");
+    --bar:linear-gradient(90deg, #E5893F, #B8C26A, #F2D59A);
+    --num-size:.34; --num-stretch:100%; --num-weight:800;
+    --num-shadow:0 0 2px rgba(40,35,15,.75), 0 2px 14px rgba(40,35,15,.55);
+    --ring:#FFFFFF; --glow:rgba(229,137,63,.95);
+    --confetti:#E5893F,#B8C26A,#F2D59A,#FFFFFF;
+    --scrim:radial-gradient(closest-side, rgba(40,35,15,.55), rgba(40,35,15,.18));
+    --puff-size:0.163; --puff-stretch:100%; --puff-fill:#FFFFFF;
+    --puff-depth:0 1px 0 #FFF2E2, 0 2px 0 #EED4BB, 0 3px 0 #DCB594, 0 4px 0 #CB976C, 0 5px 0 #B97845, 0 6px 0 #A85A1E, 0 0 2px #A85A1E, 0 12px 20px rgba(40,35,15,.45);
+    --star:#E5893F; --star-off:rgba(255,255,255,.35);
+    --star-depth:drop-shadow(0 4px 0 #A85A1E) drop-shadow(0 10px 12px rgba(40,35,15,.4));
+    --stars:0;
+    --bg:#F5F4E6; --fg:#3F3A1E; --muted:#9A9576; --slot:#E6E3CB;
+    --chip:rgba(63,58,30,0.06); --chip-on:#FFFFFF; --chip-shadow:0 2px 10px -2px rgba(63,58,30,0.18);
+    --btn:#3F3A1E; --btn-fg:#F5F4E6; --line:rgba(63,58,30,0.2); --track:#E6E3CB;
+    --solved-shadow:0 34px 60px -30px rgba(63,58,30,0.45);
+  }
+  body[data-theme="zorro"][data-scheme="dark"]{
+    --bg:#16150B; --fg:#F3F0DE; --muted:#A8A386; --slot:rgba(255,255,255,.07);
+    --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.15); --chip-shadow:none;
+    --btn:#E5893F; --btn-fg:#16150B; --line:rgba(243,240,222,0.25); --track:rgba(255,255,255,.1);
+    --solved-shadow:0 30px 80px -30px rgba(229,137,63,.45);
+  }
+  /* ---------- Tema Elefante (foto de Unsplash) ---------- */
+  body[data-theme="elefante"]{
+    --img:url("https://images.unsplash.com/photo-1510837267498-0148e51cdfc0?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200&h=1200&fit=crop");
+    --bar:linear-gradient(90deg, #9FD3D3, #C9A77A, #8FB08A);
+    --num-size:.34; --num-stretch:100%; --num-weight:800;
+    --num-shadow:0 0 2px rgba(30,30,25,.75), 0 2px 14px rgba(30,30,25,.55);
+    --ring:#FFFFFF; --glow:rgba(159,211,211,.95);
+    --confetti:#9FD3D3,#C9A77A,#8FB08A,#FFFFFF;
+    --scrim:radial-gradient(closest-side, rgba(30,30,25,.55), rgba(30,30,25,.18));
+    --puff-size:0.144; --puff-stretch:100%; --puff-fill:#FFFFFF;
+    --puff-depth:0 1px 0 #EEFAFA, 0 2px 0 #CEE4E4, 0 3px 0 #AECFCF, 0 4px 0 #8EB9B9, 0 5px 0 #6EA4A4, 0 6px 0 #4E8E8E, 0 0 2px #4E8E8E, 0 12px 20px rgba(30,30,25,.45);
+    --star:#C9A77A; --star-off:rgba(255,255,255,.35);
+    --star-depth:drop-shadow(0 4px 0 #8A6A40) drop-shadow(0 10px 12px rgba(30,30,25,.4));
+    --stars:0;
+    --bg:#EEF5F5; --fg:#3A3328; --muted:#8E8A7E; --slot:#DCE7E6;
+    --chip:rgba(58,51,40,0.06); --chip-on:#FFFFFF; --chip-shadow:0 2px 10px -2px rgba(58,51,40,0.18);
+    --btn:#3A3328; --btn-fg:#EEF5F5; --line:rgba(58,51,40,0.2); --track:#DCE7E6;
+    --solved-shadow:0 34px 60px -30px rgba(58,51,40,0.45);
+  }
+  body[data-theme="elefante"][data-scheme="dark"]{
+    --bg:#141613; --fg:#EDEDE4; --muted:#9E9E90; --slot:rgba(255,255,255,.07);
+    --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.15); --chip-shadow:none;
+    --btn:#9FD3D3; --btn-fg:#141613; --line:rgba(237,237,228,0.25); --track:rgba(255,255,255,.1);
+    --solved-shadow:0 30px 80px -30px rgba(159,211,211,.45);
+  }
+  /* ---------- Tema Pingüinos (foto de Unsplash) ---------- */
+  body[data-theme="pinguinos"]{
+    --img:url("https://images.unsplash.com/photo-1582487809094-520150fdb872?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200&h=1200&fit=crop");
+    --bar:linear-gradient(90deg, #5B8DB8, #F5A65B, #BFD0E0);
+    --num-size:.34; --num-stretch:100%; --num-weight:800;
+    --num-shadow:0 0 2px rgba(20,26,34,.75), 0 2px 14px rgba(20,26,34,.55);
+    --ring:#FFFFFF; --glow:rgba(91,141,184,.95);
+    --confetti:#5B8DB8,#F5A65B,#BFD0E0,#FFFFFF;
+    --scrim:radial-gradient(closest-side, rgba(20,26,34,.55), rgba(20,26,34,.18));
+    --puff-size:0.186; --puff-stretch:100%; --puff-fill:#FFFFFF;
+    --puff-depth:0 1px 0 #EEF6FF, 0 2px 0 #CBDBEB, 0 3px 0 #A8C0D7, 0 4px 0 #84A4C2, 0 5px 0 #6189AE, 0 6px 0 #3E6E9A, 0 0 2px #3E6E9A, 0 12px 20px rgba(20,26,34,.45);
+    --star:#F5A65B; --star-off:rgba(255,255,255,.35);
+    --star-depth:drop-shadow(0 4px 0 #B86E2A) drop-shadow(0 10px 12px rgba(20,26,34,.4));
+    --stars:0;
+    --bg:#F1F3F5; --fg:#1E2630; --muted:#7D8794; --slot:#DFE4EA;
+    --chip:rgba(30,38,48,0.06); --chip-on:#FFFFFF; --chip-shadow:0 2px 10px -2px rgba(30,38,48,0.18);
+    --btn:#1E2630; --btn-fg:#F1F3F5; --line:rgba(30,38,48,0.2); --track:#DFE4EA;
+    --solved-shadow:0 34px 60px -30px rgba(30,38,48,0.45);
+  }
+  body[data-theme="pinguinos"][data-scheme="dark"]{
+    --bg:#0F1318; --fg:#E9EEF3; --muted:#8E99A6; --slot:rgba(255,255,255,.07);
+    --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.15); --chip-shadow:none;
+    --btn:#F5A65B; --btn-fg:#0F1318; --line:rgba(233,238,243,0.25); --track:rgba(255,255,255,.1);
+    --solved-shadow:0 30px 80px -30px rgba(91,141,184,.45);
+  }
+  /* ---------- Tema Búho (foto de Unsplash) ---------- */
+  body[data-theme="buho"]{
+    --img:url("https://images.unsplash.com/photo-1579264688258-c0ebf8c7942a?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200&h=1200&fit=crop");
+    --bar:linear-gradient(90deg, #8BA83A, #D99A4E, #C9B98A);
+    --num-size:.34; --num-stretch:100%; --num-weight:800;
+    --num-shadow:0 0 2px rgba(30,36,15,.75), 0 2px 14px rgba(30,36,15,.55);
+    --ring:#FFFFFF; --glow:rgba(139,168,58,.95);
+    --confetti:#8BA83A,#D99A4E,#C9B98A,#FFFFFF;
+    --scrim:radial-gradient(closest-side, rgba(30,36,15,.55), rgba(30,36,15,.18));
+    --puff-size:0.186; --puff-stretch:100%; --puff-fill:#FFFFFF;
+    --puff-depth:0 1px 0 #F4FBE4, 0 2px 0 #D6E1BD, 0 3px 0 #B8C796, 0 4px 0 #9AAE70, 0 5px 0 #7C9449, 0 6px 0 #5E7A22, 0 0 2px #5E7A22, 0 12px 20px rgba(30,36,15,.45);
+    --star:#D99A4E; --star-off:rgba(255,255,255,.35);
+    --star-depth:drop-shadow(0 4px 0 #9A6226) drop-shadow(0 10px 12px rgba(30,36,15,.4));
+    --stars:0;
+    --bg:#F2F4E8; --fg:#2F3A16; --muted:#8A9270; --slot:#E2E7CF;
+    --chip:rgba(47,58,22,0.06); --chip-on:#FFFFFF; --chip-shadow:0 2px 10px -2px rgba(47,58,22,0.18);
+    --btn:#2F3A16; --btn-fg:#F2F4E8; --line:rgba(47,58,22,0.2); --track:#E2E7CF;
+    --solved-shadow:0 34px 60px -30px rgba(47,58,22,0.45);
+  }
+  body[data-theme="buho"][data-scheme="dark"]{
+    --bg:#12160A; --fg:#EEF2E0; --muted:#9AA486; --slot:rgba(255,255,255,.07);
+    --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.15); --chip-shadow:none;
+    --btn:#D99A4E; --btn-fg:#12160A; --line:rgba(238,242,224,0.25); --track:rgba(255,255,255,.1);
+    --solved-shadow:0 30px 80px -30px rgba(139,168,58,.45);
+  }
+  /* ---------- Tema Flamencos (foto de Unsplash) ---------- */
+  body[data-theme="flamencos"]{
+    --img:url("https://images.unsplash.com/photo-1497206365907-f5e630693df0?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200&h=1200&fit=crop");
+    --bar:linear-gradient(90deg, #F28BA8, #73A6C0, #FFC2D1);
+    --num-size:.34; --num-stretch:100%; --num-weight:800;
+    --num-shadow:0 0 2px rgba(25,38,48,.75), 0 2px 14px rgba(25,38,48,.55);
+    --ring:#FFFFFF; --glow:rgba(242,139,168,.95);
+    --confetti:#F28BA8,#73A6C0,#FFC2D1,#FFFFFF;
+    --scrim:radial-gradient(closest-side, rgba(25,38,48,.55), rgba(25,38,48,.18));
+    --puff-size:0.130; --puff-stretch:100%; --puff-fill:#FFFFFF;
+    --puff-depth:0 1px 0 #FFF0F4, 0 2px 0 #F3D1DC, 0 3px 0 #E7B2C3, 0 4px 0 #DC92AB, 0 5px 0 #D07392, 0 6px 0 #C4547A, 0 0 2px #C4547A, 0 12px 20px rgba(25,38,48,.45);
+    --star:#F28BA8; --star-off:rgba(255,255,255,.35);
+    --star-depth:drop-shadow(0 4px 0 #C4547A) drop-shadow(0 10px 12px rgba(25,38,48,.4));
+    --stars:0;
+    --bg:#F2F7FA; --fg:#2A3E4D; --muted:#7F95A4; --slot:#DEEAF1;
+    --chip:rgba(42,62,77,0.06); --chip-on:#FFFFFF; --chip-shadow:0 2px 10px -2px rgba(42,62,77,0.18);
+    --btn:#2A3E4D; --btn-fg:#F2F7FA; --line:rgba(42,62,77,0.2); --track:#DEEAF1;
+    --solved-shadow:0 34px 60px -30px rgba(42,62,77,0.45);
+  }
+  body[data-theme="flamencos"][data-scheme="dark"]{
+    --bg:#0E161C; --fg:#EAF3F8; --muted:#8CA2B1; --slot:rgba(255,255,255,.07);
+    --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.15); --chip-shadow:none;
+    --btn:#F28BA8; --btn-fg:#0E161C; --line:rgba(234,243,248,0.25); --track:rgba(255,255,255,.1);
+    --solved-shadow:0 30px 80px -30px rgba(242,139,168,.45);
+  }
+  /* ---------- Tema Tigre (foto de Unsplash) ---------- */
+  body[data-theme="tigre"]{
+    --img:url("https://images.unsplash.com/photo-1570250363652-0d8340128223?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200&h=1200&fit=crop");
+    --bar:linear-gradient(90deg, #F28C28, #E0B07A, #FFFFFF);
+    --num-size:.34; --num-stretch:100%; --num-weight:800;
+    --num-shadow:0 0 2px rgba(35,18,8,.75), 0 2px 14px rgba(35,18,8,.55);
+    --ring:#FFFFFF; --glow:rgba(242,140,40,.95);
+    --confetti:#F28C28,#E0B07A,#FFFFFF,#FFFFFF;
+    --scrim:radial-gradient(closest-side, rgba(35,18,8,.55), rgba(35,18,8,.18));
+    --puff-size:0.186; --puff-stretch:100%; --puff-fill:#FFFFFF;
+    --puff-depth:0 1px 0 #FFF0E0, 0 2px 0 #EFD2B7, 0 3px 0 #DFB48E, 0 4px 0 #D09664, 0 5px 0 #C0783B, 0 6px 0 #B05A12, 0 0 2px #B05A12, 0 12px 20px rgba(35,18,8,.45);
+    --star:#F28C28; --star-off:rgba(255,255,255,.35);
+    --star-depth:drop-shadow(0 4px 0 #B05A12) drop-shadow(0 10px 12px rgba(35,18,8,.4));
+    --stars:0;
+    --bg:#160D08; --fg:#FBEBDD; --muted:#B4957E; --slot:rgba(255,255,255,.07);
+    --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.15); --chip-shadow:none;
+    --btn:#F28C28; --btn-fg:#160D08; --line:rgba(251,235,221,0.25); --track:rgba(255,255,255,.1);
+    --solved-shadow:0 30px 80px -30px rgba(242,140,40,.45);
+  }
+  body[data-theme="tigre"][data-scheme="light"]{
+    --bg:#FBF3EA; --fg:#3E2210; --muted:#A8856A; --slot:#F1E0CE;
+    --chip:rgba(62,34,16,0.06); --chip-on:#FFFFFF; --chip-shadow:0 2px 10px -2px rgba(62,34,16,0.18);
+    --btn:#3E2210; --btn-fg:#FBF3EA; --line:rgba(62,34,16,0.2); --track:#F1E0CE;
+    --solved-shadow:0 34px 60px -30px rgba(62,34,16,0.45);
+  }
+  /* ---------- Tema Cascada (foto de Unsplash) ---------- */
+  body[data-theme="cascada"]{
+    --img:url("https://images.unsplash.com/photo-1612023200673-d9eae4d500f1?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200&h=1200&fit=crop");
+    --bar:linear-gradient(90deg, #5FBF8A, #9FD8E8, #D6E9C4);
+    --num-size:.34; --num-stretch:100%; --num-weight:800;
+    --num-shadow:0 0 2px rgba(15,30,20,.75), 0 2px 14px rgba(15,30,20,.55);
+    --ring:#FFFFFF; --glow:rgba(95,191,138,.95);
+    --confetti:#5FBF8A,#9FD8E8,#D6E9C4,#FFFFFF;
+    --scrim:radial-gradient(closest-side, rgba(15,30,20,.55), rgba(15,30,20,.18));
+    --puff-size:0.100; --puff-stretch:100%; --puff-fill:#FFFFFF;
+    --puff-depth:0 1px 0 #EAFBF2, 0 2px 0 #C4E4D4, 0 3px 0 #9FCEB5, 0 4px 0 #79B797, 0 5px 0 #54A178, 0 6px 0 #2E8A5A, 0 0 2px #2E8A5A, 0 12px 20px rgba(15,30,20,.45);
+    --star:#9FD8E8; --star-off:rgba(255,255,255,.35);
+    --star-depth:drop-shadow(0 4px 0 #3E8FA8) drop-shadow(0 10px 12px rgba(15,30,20,.4));
+    --stars:0;
+    --bg:#0E1A12; --fg:#E4F2E6; --muted:#8CA894; --slot:rgba(255,255,255,.07);
+    --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.15); --chip-shadow:none;
+    --btn:#5FBF8A; --btn-fg:#0E1A12; --line:rgba(228,242,230,0.25); --track:rgba(255,255,255,.1);
+    --solved-shadow:0 30px 80px -30px rgba(95,191,138,.45);
+  }
+  body[data-theme="cascada"][data-scheme="light"]{
+    --bg:#EEF6F0; --fg:#1E3A26; --muted:#7C9A84; --slot:#D8EBDD;
+    --chip:rgba(30,58,38,0.06); --chip-on:#FFFFFF; --chip-shadow:0 2px 10px -2px rgba(30,58,38,0.18);
+    --btn:#1E3A26; --btn-fg:#EEF6F0; --line:rgba(30,58,38,0.2); --track:#D8EBDD;
+    --solved-shadow:0 34px 60px -30px rgba(30,58,38,0.45);
+  }
+  /* ---------- Tema Lavanda (foto de Unsplash) ---------- */
+  body[data-theme="lavanda"]{
+    --img:url("https://images.unsplash.com/photo-1593715857989-e22fd13c27d0?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200&h=1200&fit=crop");
+    --bar:linear-gradient(90deg, #9C7FD9, #F2A97E, #6E8FD8);
+    --num-size:.34; --num-stretch:100%; --num-weight:800;
+    --num-shadow:0 0 2px rgba(30,24,55,.75), 0 2px 14px rgba(30,24,55,.55);
+    --ring:#FFFFFF; --glow:rgba(156,127,217,.95);
+    --confetti:#9C7FD9,#F2A97E,#6E8FD8,#FFFFFF;
+    --scrim:radial-gradient(closest-side, rgba(30,24,55,.55), rgba(30,24,55,.18));
+    --puff-size:0.118; --puff-stretch:100%; --puff-fill:#FFFFFF;
+    --puff-depth:0 1px 0 #F4EEFF, 0 2px 0 #D9CFF1, 0 3px 0 #BEB0E3, 0 4px 0 #A492D4, 0 5px 0 #8973C6, 0 6px 0 #6E54B8, 0 0 2px #6E54B8, 0 12px 20px rgba(30,24,55,.45);
+    --star:#B9A2F0; --star-off:rgba(255,255,255,.35);
+    --star-depth:drop-shadow(0 4px 0 #7A5FC4) drop-shadow(0 10px 12px rgba(30,24,55,.4));
+    --stars:0;
+    --bg:#F4F1FA; --fg:#2E2450; --muted:#8A82A8; --slot:#E4DEF2;
+    --chip:rgba(46,36,80,0.06); --chip-on:#FFFFFF; --chip-shadow:0 2px 10px -2px rgba(46,36,80,0.18);
+    --btn:#2E2450; --btn-fg:#F4F1FA; --line:rgba(46,36,80,0.2); --track:#E4DEF2;
+    --solved-shadow:0 34px 60px -30px rgba(46,36,80,0.45);
+  }
+  body[data-theme="lavanda"][data-scheme="dark"]{
+    --bg:#120F1E; --fg:#EEEAF8; --muted:#9C95B8; --slot:rgba(255,255,255,.07);
+    --chip:rgba(255,255,255,.07); --chip-on:rgba(255,255,255,.15); --chip-shadow:none;
+    --btn:#B9A2F0; --btn-fg:#120F1E; --line:rgba(238,234,248,0.25); --track:rgba(255,255,255,.1);
+    --solved-shadow:0 30px 80px -30px rgba(156,127,217,.45);
+  }
+
   *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent}
   html,body{height:100%; overflow:hidden; overscroll-behavior:none}
   body{
@@ -485,7 +736,7 @@
   button:focus-visible{outline:2px solid var(--fg); outline-offset:3px}
 
   .app{
-    position:relative; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px;
+    position:relative; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
     padding:calc(env(safe-area-inset-top) + 12px) 20px calc(env(safe-area-inset-bottom) + 16px);
   }
   .app > *{width:var(--frame)}
@@ -525,6 +776,16 @@
     mask-image:linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 14px), transparent);
   }
   .themes::-webkit-scrollbar{display:none}
+  .themes button[hidden]{display:none}
+  /* Categorías: Ilustraciones / Fotografías */
+  .cats{display:flex; padding:3px; border-radius:99px; background:var(--chip); transition:background-color .7s}
+  .cats button{
+    flex:1; height:30px; border-radius:99px; font-size:12.5px; font-weight:600; letter-spacing:.01em;
+    color:var(--muted); transition:background-color .4s, color .4s, box-shadow .4s;
+  }
+  .cats button[aria-selected="true"]{background:var(--chip-on); color:var(--fg); box-shadow:var(--chip-shadow)}
+  .themes.swap{animation:chips .45s var(--ease) forwards}
+  @keyframes chips{from{opacity:0; transform:translateX(14px)} to{opacity:1; transform:none}}
   .themes button{flex:none; position:relative; scroll-snap-align:center}
   /* Punto verde: figura ya completada en esta ronda */
   .themes button.done::after{
@@ -677,6 +938,13 @@
     transition:opacity .35s var(--ease);
   }
   .guide.show{opacity:1; pointer-events:auto}
+  .credit{
+    position:absolute; left:10px; bottom:10px; padding:5px 10px; border-radius:99px;
+    background:rgba(0,0,0,.55); color:#fff; font-size:11px; font-weight:500; line-height:1.3;
+    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  }
+  .credit:empty{display:none}
+  .credit a{color:#fff; text-decoration:underline; text-underline-offset:2px}
 
   /* Avance y marcador */
   .info{display:flex; flex-direction:column; gap:14px}
@@ -743,9 +1011,12 @@
     </div>
   </header>
 
+  <div class="cats enter" style="animation-delay:.04s" role="tablist" aria-label="Categoría">
+    <button data-cat="ilus" role="tab">Ilustraciones</button>
+    <button data-cat="fotos" role="tab">Fotografías</button>
+  </div>
   <nav class="themes enter" style="animation-delay:.05s" aria-label="Tema">
     <button data-theme="chulucanas" aria-label="Tema Chulucanas"><img src="img/paisaje.jpg" alt=""><span>Chulucanas</span></button>
-    <button data-theme="futbol" aria-label="Tema Fútbol"><img src="img/futbol.jpg" alt=""><span>Fútbol</span></button>
     <button data-theme="espacio" aria-label="Tema Espacio"><img src="img/espacio.svg" alt=""><span>Espacio</span></button>
     <button data-theme="oceano" aria-label="Tema Océano"><img src="img/oceano.svg" alt=""><span>Océano</span></button>
     <button data-theme="selva" aria-label="Tema Selva"><img src="img/selva.svg" alt=""><span>Selva</span></button>
@@ -759,11 +1030,22 @@
     <button data-theme="otono" aria-label="Tema Otoño"><img src="img/otono.svg" alt=""><span>Otoño</span></button>
     <button data-theme="dinos" aria-label="Tema Dinosaurios"><img src="img/dinos.svg" alt=""><span>Dinosaurios</span></button>
     <button data-theme="matematicas" aria-label="Tema Matemáticas"><img src="img/matematicas.svg" alt=""><span>Matemáticas</span></button>
+    <button data-theme="futbol" aria-label="Tema Fútbol"><img src="img/futbol.jpg" alt=""><span>Fútbol</span></button>
+    <button data-theme="leon" aria-label="Tema León"><img src="https://images.unsplash.com/photo-1517221307009-b7d9ee4d630e?ixlib=rb-4.1.0&amp;q=80&amp;fm=jpg&amp;crop=entropy&amp;cs=srgb&amp;w=96&amp;h=96&amp;fit=crop" alt="" loading="lazy"><span>León</span></button>
+    <button data-theme="panda" aria-label="Tema Panda rojo"><img src="https://images.unsplash.com/photo-1770802499160-5aa678cdab8e?ixlib=rb-4.1.0&amp;q=80&amp;fm=jpg&amp;crop=entropy&amp;cs=srgb&amp;w=96&amp;h=96&amp;fit=crop" alt="" loading="lazy"><span>Panda rojo</span></button>
+    <button data-theme="zorro" aria-label="Tema Zorro"><img src="https://images.unsplash.com/photo-1789606256604-228c3fcbbfa7?ixlib=rb-4.1.0&amp;q=80&amp;fm=jpg&amp;crop=entropy&amp;cs=srgb&amp;w=96&amp;h=96&amp;fit=crop" alt="" loading="lazy"><span>Zorro</span></button>
+    <button data-theme="elefante" aria-label="Tema Elefante"><img src="https://images.unsplash.com/photo-1510837267498-0148e51cdfc0?ixlib=rb-4.1.0&amp;q=80&amp;fm=jpg&amp;crop=entropy&amp;cs=srgb&amp;w=96&amp;h=96&amp;fit=crop" alt="" loading="lazy"><span>Elefante</span></button>
+    <button data-theme="pinguinos" aria-label="Tema Pingüinos"><img src="https://images.unsplash.com/photo-1582487809094-520150fdb872?ixlib=rb-4.1.0&amp;q=80&amp;fm=jpg&amp;crop=entropy&amp;cs=srgb&amp;w=96&amp;h=96&amp;fit=crop" alt="" loading="lazy"><span>Pingüinos</span></button>
+    <button data-theme="buho" aria-label="Tema Búho"><img src="https://images.unsplash.com/photo-1579264688258-c0ebf8c7942a?ixlib=rb-4.1.0&amp;q=80&amp;fm=jpg&amp;crop=entropy&amp;cs=srgb&amp;w=96&amp;h=96&amp;fit=crop" alt="" loading="lazy"><span>Búho</span></button>
+    <button data-theme="flamencos" aria-label="Tema Flamencos"><img src="https://images.unsplash.com/photo-1497206365907-f5e630693df0?ixlib=rb-4.1.0&amp;q=80&amp;fm=jpg&amp;crop=entropy&amp;cs=srgb&amp;w=96&amp;h=96&amp;fit=crop" alt="" loading="lazy"><span>Flamencos</span></button>
+    <button data-theme="tigre" aria-label="Tema Tigre"><img src="https://images.unsplash.com/photo-1570250363652-0d8340128223?ixlib=rb-4.1.0&amp;q=80&amp;fm=jpg&amp;crop=entropy&amp;cs=srgb&amp;w=96&amp;h=96&amp;fit=crop" alt="" loading="lazy"><span>Tigre</span></button>
+    <button data-theme="cascada" aria-label="Tema Cascada"><img src="https://images.unsplash.com/photo-1612023200673-d9eae4d500f1?ixlib=rb-4.1.0&amp;q=80&amp;fm=jpg&amp;crop=entropy&amp;cs=srgb&amp;w=96&amp;h=96&amp;fit=crop" alt="" loading="lazy"><span>Cascada</span></button>
+    <button data-theme="lavanda" aria-label="Tema Lavanda"><img src="https://images.unsplash.com/photo-1593715857989-e22fd13c27d0?ixlib=rb-4.1.0&amp;q=80&amp;fm=jpg&amp;crop=entropy&amp;cs=srgb&amp;w=96&amp;h=96&amp;fit=crop" alt="" loading="lazy"><span>Lavanda</span></button>
   </nav>
 
   <div class="board solved reveal" id="board">
     <div class="whole"></div>
-    <div class="guide" id="guide"></div>
+    <div class="guide" id="guide"><p class="credit" id="credit"></p></div>
     <div class="win" id="win" aria-live="polite">
       <div class="puff" id="puff"></div>
       <div class="stars" id="stars">
@@ -804,7 +1086,7 @@
   const E = 8, SOLVED = [0,1,2,3,4,5,6,7,8];
   const THEMES = {
     chulucanas: { label: 'Chulucanas', img: 'img/paisaje.jpg', win: 'Completado.',      puff: '¡Completado!' },
-    futbol:     { label: 'Fútbol',     img: 'img/futbol.jpg',  win: '¡Gol!',            puff: '¡GOL!' },
+    futbol:     { label: 'Fútbol', cat: 'fotos',     img: 'img/futbol.jpg',  win: '¡Gol!',            puff: '¡GOL!' },
     espacio:    { label: 'Espacio',    img: 'img/espacio.svg', win: 'Misión cumplida.', puff: '¡Despegue!' },
     oceano:     { label: 'Océano',     img: 'img/oceano.svg',  win: '¡Bien hecho!',     puff: '¡Bien hecho!' },
     selva: { label: 'Selva', img: 'img/selva.svg', win: '¡Salvaje!', puff: '¡Salvaje!' },
@@ -817,7 +1099,17 @@
     cerezos: { label: 'Cerezos', img: 'img/cerezos.svg', win: '¡Hermoso!', puff: '¡Hermoso!' },
     otono: { label: 'Otoño', img: 'img/otono.svg', win: '¡Genial!', puff: '¡Genial!' },
     dinos: { label: 'Dinosaurios', img: 'img/dinos.svg', win: '¡Rugido!', puff: '¡Rugido!' },
-    matematicas: { label: 'Matemáticas', img: 'img/matematicas.svg', win: '¡Demostrado!', puff: '¡Q.E.D.!' }
+    matematicas: { label: 'Matemáticas', img: 'img/matematicas.svg', win: '¡Demostrado!', puff: '¡Q.E.D.!' },
+    leon: { label: 'León', img: 'https://images.unsplash.com/photo-1517221307009-b7d9ee4d630e?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200&h=1200&fit=crop', win: '¡Majestuoso!', puff: '¡Majestuoso!', cat: 'fotos', photo: { author: 'David Howard', user: 'zapommie' } },
+    panda: { label: 'Panda rojo', img: 'https://images.unsplash.com/photo-1770802499160-5aa678cdab8e?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200&h=1200&fit=crop', win: '¡Adorable!', puff: '¡Adorable!', cat: 'fotos', photo: { author: 'Hugo Mai', user: 'hugo_mai' } },
+    zorro: { label: 'Zorro', img: 'https://images.unsplash.com/photo-1789606256604-228c3fcbbfa7?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200&h=1200&fit=crop', win: '¡Astuto!', puff: '¡Astuto!', cat: 'fotos', photo: { author: 'Prazanthy Ramesh', user: 'prazanthy' } },
+    elefante: { label: 'Elefante', img: 'https://images.unsplash.com/photo-1510837267498-0148e51cdfc0?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200&h=1200&fit=crop', win: '¡Gigante!', puff: '¡Gigante!', cat: 'fotos', photo: { author: 'Harshil Gudka', user: 'hgudka97' } },
+    pinguinos: { label: 'Pingüinos', img: 'https://images.unsplash.com/photo-1582487809094-520150fdb872?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200&h=1200&fit=crop', win: '¡Polar!', puff: '¡Polar!', cat: 'fotos', photo: { author: 'Long Ma', user: 'longmaspirit' } },
+    buho: { label: 'Búho', img: 'https://images.unsplash.com/photo-1579264688258-c0ebf8c7942a?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200&h=1200&fit=crop', win: '¡Sabio!', puff: '¡Sabio!', cat: 'fotos', photo: { author: 'Dirk van Wolferen', user: 'dvw157' } },
+    flamencos: { label: 'Flamencos', img: 'https://images.unsplash.com/photo-1497206365907-f5e630693df0?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200&h=1200&fit=crop', win: '¡Elegante!', puff: '¡Elegante!', cat: 'fotos', photo: { author: 'Alejandro Contreras', user: 'atrialis' } },
+    tigre: { label: 'Tigre', img: 'https://images.unsplash.com/photo-1570250363652-0d8340128223?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200&h=1200&fit=crop', win: '¡Feroz!', puff: '¡Feroz!', cat: 'fotos', photo: { author: 'mana5280', user: 'mana5280' } },
+    cascada: { label: 'Cascada', img: 'https://images.unsplash.com/photo-1612023200673-d9eae4d500f1?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200&h=1200&fit=crop', win: '¡Refrescante!', puff: '¡Refrescante!', cat: 'fotos', photo: { author: 'Guadalupe Ares', user: 'guadita' } },
+    lavanda: { label: 'Lavanda', img: 'https://images.unsplash.com/photo-1593715857989-e22fd13c27d0?ixlib=rb-4.1.0&q=80&fm=jpg&crop=entropy&cs=srgb&w=1200&h=1200&fit=crop', win: '¡Perfumado!', puff: '¡Perfumado!', cat: 'fotos', photo: { author: 'Thomas Despeyroux', user: 'thomasdes' } }
   };
   const $ = s => document.querySelector(s);
   const boardEl = $('#board'), guide = $('#guide'), guideBtn = $('#guideBtn'), winEl = $('#win');
@@ -1007,7 +1299,8 @@
     solved = true; playing = false; stopTimer(); updateStats();
     const done = getDone();
     if (!done.includes(theme)) done.push(theme);
-    const total = Object.keys(THEMES).length, allDone = done.length >= total;
+    const keys = catKeys(THEMES[theme].cat), inCat = done.filter(k => keys.includes(k));
+    const total = keys.length, allDone = inCat.length >= total;
     setDone(done);
     let best = getBest();
     const record = !best || moves < best;
@@ -1023,7 +1316,7 @@
     later(() => boardEl.classList.add('solved'), 720);
     later(() => boardEl.classList.add('shine'), 1450);
     later(() => showWin(), 1650);
-    const lead = allDone ? `¡Completaste las ${total} figuras! Nueva ronda.` : `${THEMES[theme].win} ${done.length} de ${total} figuras.`;
+    const lead = allDone ? `¡Completaste las ${total} figuras! Nueva ronda.` : `${THEMES[theme].win} ${inCat.length} de ${total} figuras.`;
     msgEl.innerHTML = (record ? `${lead} Nuevo récord.` : `${lead} Récord: ${best}.`) + '<button class="link" id="again">Repetir</button>';
     later(() => { if (solved) { msgEl.classList.add('show'); armNext(); } }, 1800);
   }
@@ -1057,12 +1350,12 @@
     try { localStorage.setItem(DONE_KEY, JSON.stringify(list)); } catch (e) {}
     document.querySelectorAll('.themes button').forEach(b => b.classList.toggle('done', list.includes(b.dataset.theme)));
   }
-  function pickRandom() {
-    const done = getDone();
-    let pool = Object.keys(THEMES).filter(k => k !== theme && !done.includes(k));
-    if (!pool.length) {            // ya se completaron todas: empieza una nueva ronda
-      setDone([]);
-      pool = Object.keys(THEMES).filter(k => k !== theme);
+  function pickRandom() {             // al azar dentro de la misma categoría
+    const done = getDone(), keys = catKeys(THEMES[theme].cat);
+    let pool = keys.filter(k => k !== theme && !done.includes(k));
+    if (!pool.length) {            // ya se completó toda la categoría: nueva ronda
+      setDone(done.filter(k => !keys.includes(k)));
+      pool = keys.filter(k => k !== theme);
     }
     return pool[Math.random() * pool.length | 0];
   }
@@ -1146,10 +1439,30 @@
   /* ---------- Imagen guía ---------- */
   function toggleGuide(on) { guide.classList.toggle('show', on); guideBtn.classList.toggle('on', on); }
   guideBtn.addEventListener('click', () => toggleGuide(!guide.classList.contains('show')));
-  guide.addEventListener('click', () => toggleGuide(false));
+  guide.addEventListener('click', e => { if (!e.target.closest('a')) toggleGuide(false); });
 
   /* ---------- Temas ---------- */
   const preload = src => new Promise(res => { const i = new Image(); i.onload = i.onerror = res; i.src = src; });
+  /* ---------- Categorías ---------- */
+  Object.values(THEMES).forEach(t => { if (!t.cat) t.cat = 'ilus'; });
+  const catKeys = c => Object.keys(THEMES).filter(k => THEMES[k].cat === c);
+  let curCat = null;
+  function showCat(c) {
+    document.querySelectorAll('.cats button').forEach(b => b.setAttribute('aria-selected', b.dataset.cat === c));
+    if (c === curCat) return;
+    curCat = c;
+    document.querySelectorAll('.themes button').forEach(b => { b.hidden = THEMES[b.dataset.theme].cat !== c; });
+    const nav = document.querySelector('.themes');
+    nav.classList.remove('swap'); void nav.offsetWidth; nav.classList.add('swap');
+  }
+  document.querySelectorAll('.cats button').forEach(b => b.addEventListener('click', () => {
+    const c = b.dataset.cat;
+    if (c === THEMES[theme].cat) return;
+    let last = null;
+    try { last = localStorage.getItem('juego1-ultimo-' + c); } catch (e) {}
+    switchTheme(THEMES[last] && THEMES[last].cat === c ? last : catKeys(c)[0]);
+  }));
+
   function centerChip(name, smooth) {
     const btn = document.querySelector(`.themes button[data-theme="${name}"]`), nav = btn.parentElement;
     nav.scrollTo({ left: btn.offsetLeft - (nav.clientWidth - btn.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'auto' });
@@ -1157,9 +1470,13 @@
   function applyTheme(name) {
     theme = name;
     document.body.dataset.theme = name;
+    showCat(THEMES[name].cat);
+    try { localStorage.setItem('juego1-ultimo-' + THEMES[name].cat, name); } catch (e) {}
     document.querySelectorAll('.themes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === name));
     centerChip(name, true); setTimeout(() => centerChip(name, true), 520);
     $('#guideImg').src = THEMES[name].img;
+    const ph = THEMES[name].photo, utm = '?utm_source=sliding_puzzle&utm_medium=referral';
+    $('#credit').innerHTML = ph ? `Foto: <a href="https://unsplash.com/@${ph.user}${utm}" target="_blank" rel="noopener">${ph.author}</a> en <a href="https://unsplash.com/${utm}" target="_blank" rel="noopener">Unsplash</a>` : '';
     syncBarColor();
     try { localStorage.setItem('juego1-tema', name); } catch (e) {}
   }
@@ -1262,7 +1579,7 @@
   render(); updateStats();
   start(true);
   setDone(getDone());
-  Object.values(THEMES).forEach(t => preload(t.img));
+  Object.values(THEMES).forEach(t => { if (!t.photo) preload(t.img); });
 })();
 </script>
 </body>
